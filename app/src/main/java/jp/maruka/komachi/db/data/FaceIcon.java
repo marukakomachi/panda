@@ -38,7 +38,31 @@ public class FaceIcon {
                 R.drawable.face_alien_crying,
                 R.drawable.face_alien_fine,
                 R.drawable.face_alien_sleep,
-                R.drawable.face_alien_normal_mini);
+                R.drawable.face_alien_normal_mini),
+        PANDA_GIRL(R.drawable.face_panda_girl_normal,
+                R.drawable.face_panda_girl_smile,
+                R.drawable.face_panda_girl_crying,
+                R.drawable.face_panda_girl_fine,
+                R.drawable.face_panda_girl_sleep,
+                R.drawable.face_panda_girl_normal_mini),
+        EIGHT(R.drawable.face_eight_normal,
+                R.drawable.face_eight_smile,
+                R.drawable.face_eight_crying,
+                R.drawable.face_eight_fine,
+                R.drawable.face_eight_sleep,
+                R.drawable.face_eight_normal_mini),
+        KOKESHI(R.drawable.face_kokeshi_normal,
+                R.drawable.face_kokeshi_smile,
+                R.drawable.face_kokeshi_crying,
+                R.drawable.face_kokeshi_fine,
+                R.drawable.face_kokeshi_sleep,
+                R.drawable.face_kokeshi_normal_mini),
+        GRANDPA(R.drawable.face_grandpa_normal,
+                R.drawable.face_grandpa_smile,
+                R.drawable.face_grandpa_crying,
+                R.drawable.face_grandpa_fine,
+                R.drawable.face_grandpa_sleep,
+                R.drawable.face_grandpa_normal_mini);
 
         private final int normalId;
         private final int smailId;
