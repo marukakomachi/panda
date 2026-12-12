@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" >
+
+    <TextView
+        android:id="@+id/mod"
+        style="@style/text_SM"
+        android:layout_width="150dip"
+        android:layout_marginBottom="5dip"
+        android:layout_marginTop="5dip"
+        android:text="@string/alert_item_modify"
+        android:textColor="@color/Black" />
+
+    <ImageView
+        android:id="@+id/divider"
+        android:layout_width="150dip"
+        android:layout_height="1dip"
+        android:layout_marginLeft="10dip"
+        android:layout_marginRight="10dip"
+        android:contentDescription="@string/normal_icon"
+        android:gravity="fill_horizontal"
+        android:scaleType="fitXY"
+        android:src="@android:drawable/divider_horizontal_textfield" />
+
+    <TextView
+        android:id="@+id/del"
+        style="@style/text_SM"
+        android:layout_width="150dip"
+        android:layout_marginBottom="5dip"
+        android:layout_marginTop="5dip"
+        android:text="@string/alert_item_delete"
+        android:textColor="@color/Black" />
+
+</LinearLayout>

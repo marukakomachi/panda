@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/linear_fill"
+    android:layout_height="fill_parent" >
+
+    <TextView
+        android:id="@+id/btn_undo"
+        style="@style/text_SS"
+        android:layout_width="0dip"
+        android:layout_gravity="center|center_vertical"
+        android:layout_weight="1"
+        android:text="@string/menu_undo"
+        android:textColor="@color/Ivory" />
+
+    <TextView
+        android:id="@+id/btn_light"
+        style="@style/text_SS"
+        android:layout_width="0dip"
+        android:layout_gravity="center|center_vertical"
+        android:layout_weight="1"
+        android:text="@string/menu_light"
+        android:textColor="@color/Ivory" />
+
+    <TextView
+        android:id="@+id/btn_share"
+        style="@style/text_SS"
+        android:layout_width="0dip"
+        android:layout_gravity="center|center_vertical"
+        android:layout_weight="1"
+        android:text="@string/menu_share"
+        android:textColor="@color/Ivory" />
+
+    <TextView
+        android:id="@+id/btn_quit"
+        style="@style/text_SS"
+        android:layout_width="0dip"
+        android:layout_gravity="center|center_vertical"
+        android:layout_weight="1"
+        android:text="@string/menu_quit"
+        android:textColor="@color/Ivory" />
+
+</LinearLayout>

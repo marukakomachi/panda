@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/layout" >
+
+    <!-- Contents -->
+
+    <FrameLayout
+        android:id="@+id/playField"
+        style="@style/linear_fill"
+        android:layout_height="fill_parent"
+        android:layout_above="@+id/footer"
+        android:layout_alignParentTop="true" >
+
+        <!-- スコア情報 -->
+
+        <LinearLayout
+            android:id="@+id/scoreInfo"
+            style="@style/linear_fill"
+            android:layout_gravity="top" />
+
+        <!-- 結果メニュー -->
+
+        <LinearLayout
+            style="@style/linear_fill"
+            android:layout_gravity="center|bottom"
+            android:layout_marginBottom="25dip"
+            android:baselineAligned="false"
+            android:gravity="center|center_vertical" >
+
+            <TextView
+                android:id="@+id/totalTime"
+                style="@style/text_M"
+                android:layout_gravity="center|center_vertical"
+                android:layout_marginRight="20dip" />
+
+            <TextView
+                android:id="@+id/new_game"
+                style="@style/text"
+                android:layout_gravity="center|center_vertical"
+                android:text="@string/menu_rematch" />
+        </LinearLayout>
+
+        <!-- 先行決めメニュー -->
+
+        <LinearLayout
+            android:id="@+id/preGameMenu"
+            style="@style/linear_fill"
+            android:layout_gravity="center|bottom"
+            android:layout_marginBottom="10dip"
+            android:baselineAligned="false"
+            android:gravity="center|center_vertical"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/switch_order"
+                style="@style/text_S"
+                android:layout_width="150dip"
+                android:layout_height="30dip"
+                android:layout_marginBottom="20dip"
+                android:background="@drawable/button_bg_white"
+                android:drawableLeft="@drawable/refresh_icon"
+                android:drawablePadding="5dip"
+                android:gravity="left|center_vertical"
+                android:paddingLeft="5dip"
+                android:text="@string/switch_order"
+                android:textColor="@color/Black" />
+
+            <TextView
+                android:id="@+id/start"
+                style="@style/text_S"
+                android:layout_width="150dip"
+                android:layout_height="30dip"
+                android:background="@drawable/button_bg_white"
+                android:drawableLeft="@drawable/playback_play_icon"
+                android:drawablePadding="5dip"
+                android:gravity="left|center_vertical"
+                android:paddingLeft="5dip"
+                android:text="@string/game_start"
+                android:textColor="@color/Black" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Footer -->
+
+    <LinearLayout
+        android:id="@+id/footer"
+        style="@style/footer" >
+
+        <include layout="@layout/game_footer" />
+    </LinearLayout>
+
+</RelativeLayout>

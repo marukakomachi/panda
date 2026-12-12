@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/layout" >
+
+    <!-- Contents -->
+
+    <FrameLayout
+        android:id="@+id/gameInfo"
+        style="@style/frame_game"
+        android:layout_above="@+id/footer"
+        android:layout_alignParentTop="true" >
+
+        <FrameLayout
+            android:id="@+id/field_A"
+            android:layout_width="240dip"
+            android:layout_height="fill_parent"
+            android:layout_gravity="left"
+            android:background="@android:color/transparent" >
+
+            <TextView
+                android:id="@+id/setCount_A"
+                style="@style/text_L"
+                android:layout_gravity="left|top"
+                android:layout_marginLeft="60dip" />
+
+            <TextView
+                android:id="@+id/plusWin_A"
+                style="@style/text_M"
+                android:layout_gravity="left|top"
+                android:layout_marginLeft="40dip"
+                android:layout_marginTop="120dip" />
+
+            <LinearLayout
+                android:id="@+id/tag_A"
+                style="@style/linear_fill"
+                android:layout_gravity="left|bottom"
+                android:layout_margin="5dip" >
+
+                <ImageView
+                    android:id="@+id/imgUser1"
+                    style="@style/image"
+                    android:layout_width="0dip"
+                    android:layout_gravity="left|bottom"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/user_icon" />
+
+                <TextView
+                    android:id="@+id/name_A"
+                    style="@style/text_S"
+                    android:layout_width="0dip"
+                    android:layout_gravity="left|bottom"
+                    android:layout_marginLeft="10dip"
+                    android:layout_weight="2"
+                    android:ellipsize="end"
+                    android:gravity="left"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/field_B"
+            android:layout_width="200dip"
+            android:layout_height="fill_parent"
+            android:layout_gravity="right"
+            android:background="@android:color/transparent" >
+
+            <TextView
+                android:id="@+id/setCount_B"
+                style="@style/text_L"
+                android:layout_gravity="right|top"
+                android:layout_marginRight="60dip" />
+
+            <TextView
+                android:id="@+id/plusWin_B"
+                style="@style/text_M"
+                android:layout_gravity="right|top"
+                android:layout_marginRight="40dip"
+                android:layout_marginTop="120dip" />
+
+            <LinearLayout
+                style="@style/linear_fill"
+                android:layout_gravity="right|bottom"
+                android:layout_margin="5dip" >
+
+                <TextView
+                    android:id="@+id/name_B"
+                    style="@style/text_S"
+                    android:layout_width="0dip"
+                    android:layout_gravity="right|bottom"
+                    android:layout_marginRight="10dip"
+                    android:layout_weight="2"
+                    android:ellipsize="end"
+                    android:gravity="right"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true" />
+
+                <ImageView
+                    android:id="@+id/imgUser2"
+                    style="@style/image"
+                    android:layout_width="0dip"
+                    android:layout_gravity="right|bottom"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/user_icon" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:background="@android:color/transparent" >
+
+            <LinearLayout
+                android:id="@+id/raceTo"
+                style="@style/linear_fill"
+                android:layout_width="80dip"
+                android:layout_gravity="center|top"
+                android:layout_marginTop="10dip"
+                android:gravity="center"
+                android:orientation="vertical" >
+
+                <TextView
+                    style="@style/text_S"
+                    android:text="@string/raceTo" />
+
+                <TextView
+                    android:id="@+id/setCountTotal"
+                    style="@style/text_M" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/image_set_icon"
+                style="@style/image"
+                android:layout_gravity="center|bottom"
+                android:layout_marginBottom="60dip"
+                android:contentDescription="@string/ball_icon" />
+
+            <ImageView
+                style="@style/image"
+                android:layout_gravity="center|bottom"
+                android:layout_marginBottom="86dip"
+                android:contentDescription="@string/normal_icon"
+                android:src="@drawable/panda_sleep" />
+
+            <LinearLayout
+                style="@style/linear_fill"
+                android:layout_gravity="center|bottom"
+                android:layout_marginBottom="25dip"
+                android:baselineAligned="false"
+                android:gravity="center|center_vertical" >
+
+                <TextView
+                    android:id="@+id/totalTime"
+                    style="@style/text_M"
+                    android:layout_gravity="center|center_vertical"
+                    android:layout_marginRight="20dip" />
+
+                <TextView
+                    android:id="@+id/new_game"
+                    style="@style/text"
+                    android:layout_gravity="center|center_vertical"
+                    android:text="@string/menu_rematch" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Footer -->
+
+    <LinearLayout
+        android:id="@+id/footer"
+        style="@style/footer" >
+
+        <include layout="@layout/game_footer" />
+    </LinearLayout>
+
+</RelativeLayout>

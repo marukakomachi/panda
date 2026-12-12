@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/linear_fill"
+    android:layout_width="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        style="@style/linear_wrap"
+        android:layout_gravity="left|top"
+        android:layout_marginBottom="5dip"
+        android:layout_marginTop="10dip" >
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_n_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_a_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_m_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_e_mini" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/name"
+        style="@style/linear_fill"
+        android:layout_width="200dip"
+        android:layout_gravity="left|center_vertical"
+        android:layout_marginLeft="10dip"
+        android:layout_marginRight="10dip"
+        android:background="@drawable/bg_edit_text_common"
+        android:gravity="left|center_vertical"
+        android:hint="@string/hint_name"
+        android:inputType="text"
+        android:maxLength="32"
+        android:textSize="20sp" />
+
+</LinearLayout>

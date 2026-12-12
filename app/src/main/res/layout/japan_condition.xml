@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/layout" >
+
+    <include layout="@layout/codition_base" />
+
+    <!-- contents -->
+
+    <LinearLayout
+        style="@style/linear_wrap"
+        android:layout_gravity="right|top"
+        android:layout_marginRight="20dip"
+        android:layout_marginTop="68dip"
+        android:gravity="center_vertical"
+        android:orientation="horizontal" >
+
+        <LinearLayout
+            style="@style/linear_wrap"
+            android:layout_marginRight="12dip"
+            android:gravity="center_vertical" >
+
+            <ImageView
+                style="@style/image"
+                android:layout_marginRight="1dip"
+                android:contentDescription="@string/font_icon"
+                android:src="@drawable/l_r_mini" />
+
+            <ImageView
+                style="@style/image"
+                android:layout_marginRight="1dip"
+                android:contentDescription="@string/font_icon"
+                android:src="@drawable/s_a_mini" />
+
+            <ImageView
+                style="@style/image"
+                android:layout_marginRight="1dip"
+                android:contentDescription="@string/font_icon"
+                android:src="@drawable/s_c_mini" />
+
+            <ImageView
+                style="@style/image"
+                android:layout_marginRight="1dip"
+                android:contentDescription="@string/font_icon"
+                android:src="@drawable/s_k_mini" />
+        </LinearLayout>
+
+        <RadioGroup
+            android:id="@+id/scoreDisplay"
+            style="@style/linear_wrap"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" >
+
+            <RadioButton
+                android:id="@+id/rack5"
+                style="@style/FlatRadioButton"
+                android:layout_width="wrap_content"
+                android:layout_margin="5dip"
+                android:singleLine="true"
+                android:text="@string/rack5"
+                android:textSize="20dip" />
+
+            <RadioButton
+                android:id="@+id/rack10"
+                style="@style/FlatRadioButton"
+                android:layout_width="wrap_content"
+                android:layout_margin="5dip"
+                android:singleLine="true"
+                android:text="@string/rack10"
+                android:textSize="20dip" />
+        </RadioGroup>
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/linear_fill"
+        android:layout_gravity="left|top"
+        android:layout_marginLeft="100dip"
+        android:layout_marginRight="30dip"
+        android:layout_marginTop="112dip"
+        android:baselineAligned="false"
+        android:orientation="horizontal" >
+
+        <LinearLayout
+            android:layout_width="0dip"
+            android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical"
+            android:layout_weight="1"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/name_A"
+                style="@style/linear_fill"
+                android:layout_gravity="left|center_vertical"
+                android:layout_margin="5dip"
+                android:drawableLeft="@drawable/user_icon"
+                android:drawablePadding="10dip"
+                android:ellipsize="end"
+                android:gravity="left|center_vertical"
+                android:hint="@string/hint_player_A"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
+                android:textColor="@color/Black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/name_B"
+                style="@style/linear_fill"
+                android:layout_gravity="left|center_vertical"
+                android:layout_margin="5dip"
+                android:drawableLeft="@drawable/user_icon"
+                android:drawablePadding="10dip"
+                android:ellipsize="end"
+                android:gravity="left|center_vertical"
+                android:hint="@string/hint_player_B"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
+                android:textColor="@color/Black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/name_C"
+                style="@style/linear_fill"
+                android:layout_gravity="left|center_vertical"
+                android:layout_margin="5dip"
+                android:drawableLeft="@drawable/user_icon"
+                android:drawablePadding="10dip"
+                android:ellipsize="end"
+                android:gravity="left|center_vertical"
+                android:hint="@string/hint_player_C"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
+                android:textColor="@color/Black"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dip"
+            android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical"
+            android:layout_marginLeft="10dip"
+            android:layout_weight="1"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/name_D"
+                style="@style/linear_fill"
+                android:layout_gravity="left|center_vertical"
+                android:layout_margin="5dip"
+                android:drawableLeft="@drawable/user_icon"
+                android:drawablePadding="10dip"
+                android:ellipsize="end"
+                android:gravity="left|center_vertical"
+                android:hint="@string/hint_player_D"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
+                android:textColor="@color/Black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/name_E"
+                style="@style/linear_fill"
+                android:layout_gravity="left|center_vertical"
+                android:layout_margin="5dip"
+                android:drawableLeft="@drawable/user_icon"
+                android:drawablePadding="10dip"
+                android:ellipsize="end"
+                android:gravity="left|center_vertical"
+                android:hint="@string/hint_player_E"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
+                android:textColor="@color/Black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/name_F"
+                style="@style/linear_fill"
+                android:layout_gravity="left|center_vertical"
+                android:layout_margin="5dip"
+                android:drawableLeft="@drawable/user_icon"
+                android:drawablePadding="10dip"
+                android:ellipsize="end"
+                android:gravity="left|center_vertical"
+                android:hint="@string/hint_player_F"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
+                android:textColor="@color/Black"
+                android:textSize="20sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

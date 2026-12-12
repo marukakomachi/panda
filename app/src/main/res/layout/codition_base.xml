@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:paddingBottom="16dip"
+    android:paddingLeft="30dip"
+    android:paddingRight="30dip"
+    android:paddingTop="68dip" >
+
+    <ImageView
+        android:id="@+id/gameKind"
+        style="@style/image"
+        android:layout_gravity="left|top"
+        android:layout_marginTop="5dip"
+        android:contentDescription="@string/font_icon" />
+
+    <TextView
+        android:id="@+id/location"
+        style="@style/linear_fill"
+        android:layout_width="200dip"
+        android:layout_gravity="left|bottom"
+        android:layout_marginBottom="10dip"
+        android:layout_marginLeft="10dip"
+        android:drawableLeft="@drawable/pin_map_icon"
+        android:drawablePadding="20dip"
+        android:ellipsize="end"
+        android:gravity="left|bottom"
+        android:hint="@string/hint_location"
+        android:scrollHorizontally="true"
+        android:singleLine="true"
+        android:textColor="@color/Black"
+        android:textSize="20sp" />
+
+    <ImageView
+        style="@style/image"
+        android:layout_gravity="right|bottom"
+        android:layout_marginBottom="10dip"
+        android:contentDescription="@string/button_icon"
+        android:src="@drawable/panda_push" />
+
+    <TextView
+        android:id="@+id/btn_game_start"
+        style="@style/text_S"
+        android:layout_gravity="right|bottom"
+        android:layout_marginBottom="-12dip"
+        android:layout_marginRight="30dip"
+        android:padding="5dip"
+        android:textColor="@color/Black" />
+
+</FrameLayout>

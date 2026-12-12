@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/layout" >
+
+    <include layout="@layout/codition_base" />
+
+    <!-- contents -->
+
+    <LinearLayout
+        style="@style/linear_fill"
+        android:layout_width="wrap_content"
+        android:layout_gravity="right|top"
+        android:layout_marginRight="50dip"
+        android:layout_marginTop="70dip"
+        android:baselineAligned="false" >
+
+        <TextView
+            android:id="@+id/name_A"
+            style="@style/linear_fill"
+            android:layout_width="200dip"
+            android:layout_gravity="left|center_vertical"
+            android:drawableLeft="@drawable/user_icon"
+            android:drawablePadding="10dip"
+            android:ellipsize="end"
+            android:gravity="left|center_vertical"
+            android:hint="@string/hint_player_A"
+            android:scrollHorizontally="true"
+            android:singleLine="true"
+            android:textColor="@color/Black"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/linear_wrap"
+        android:layout_width="300dip"
+        android:layout_gravity="left|top"
+        android:layout_marginLeft="80dip"
+        android:layout_marginTop="115dip"
+        android:gravity="left" >
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_s_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_c_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_o_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_r_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="10dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_e_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_d_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_i_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_s_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_p_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_l_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_a_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_y_mini" />
+    </LinearLayout>
+
+    <RadioGroup
+        android:id="@+id/scoreDisplay"
+        style="@style/linear_fill"
+        android:layout_width="250dip"
+        android:layout_gravity="left|top"
+        android:layout_marginLeft="100dip"
+        android:layout_marginTop="145dip"
+        android:gravity="left"
+        android:orientation="vertical" >
+
+        <RadioButton
+            android:id="@+id/scoreDisp1"
+            style="@style/FlatRadioButton"
+            android:layout_margin="5dip"
+            android:text="@string/scoreDisplay_Last" />
+
+        <RadioButton
+            android:id="@+id/scoreDisp2"
+            style="@style/FlatRadioButton"
+            android:layout_margin="5dip"
+            android:text="@string/scoreDisplay_All" />
+
+        <RadioButton
+            android:id="@+id/scoreDisp3"
+            style="@style/FlatRadioButton"
+            android:layout_margin="5dip"
+            android:text="@string/scoreDisplay_No" />
+    </RadioGroup>
+
+</FrameLayout>

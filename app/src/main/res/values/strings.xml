@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">PANDA</string>
+
+    <!-- 汎用 -->
+    <string name="plus">+</string>
+    <string name="minus">-</string>
+    <string name="get">○</string>
+    <string name="ok">OK</string>
+    <string name="on">ON</string>
+    <string name="off">OFF</string>
+    <string name="commit">Commit</string>
+    <string name="cancel">Cancel</string>
+    <string name="clear">Clear</string>
+    <string name="loading">Loading</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="error">ERROR</string>
+    <string name="ready">Ready?</string>
+
+    <!-- アクティビティタイトル -->
+    <string name="title_main_menu">Main Menu</string>
+    <string name="title_game_select">Game Select</string>
+    <string name="title_condition">Input Condition</string>
+
+    <!-- ゲーム種別 -->
+    <string name="game_7ball">7 BALL</string>
+    <string name="game_8ball">8 BALL</string>
+    <string name="game_9ball">9 BALL</string>
+    <string name="game_10ball">10 BALL</string>
+    <string name="game_14_1">STRAIGHT POOL</string>
+    <string name="game_rotation">ROTATION</string>
+    <string name="game_1pocket">1 POCKET</string>
+    <string name="game_bank">BANK POOL</string>
+    <string name="game_bowlliard">BOWLLIARD</string>
+    <string name="game_3carom">3 CUSHION</string>
+    <string name="game_apa9">APA 9 BALL</string>
+    <string name="game_japan">JAPAN 5–9</string>
+
+    <!-- メイン画面 -->
+    <string name="menu_setting">Settings</string>
+    <string name="menu_exit">Exit</string>
+    <string name="msg_exit">Quit ?</string>
+
+    <!-- テーマカラー -->
+    <string name="base_color_black">Black</string>
+    <string name="base_color_white">White</string>
+    <string name="color1">1ball</string>
+    <string name="color2">2ball</string>
+    <string name="color3">3ball</string>
+    <string name="color4">4ball</string>
+    <string name="color5">5ball</string>
+    <string name="color6">6ball</string>
+    <string name="color7">7ball</string>
+    <string name="color8">8ball</string>
+
+    <!-- ゲーム設定 -->
+    <string name="hint_player">Player Name</string>
+    <string name="hint_player_A">Player1</string>
+    <string name="hint_player_B">Player2</string>
+    <string name="hint_player_C">Player3</string>
+    <string name="hint_player_D">Player4</string>
+    <string name="hint_player_E">Player5</string>
+    <string name="hint_player_F">Player6</string>
+    <string name="hint_location">Location</string>
+    <string name="title_player">Player</string>
+    <string name="title_handicap">Handicap</string>
+    <string name="title_location">Location</string>
+    <string name="title_sklevel">Sk Level</string>
+    <string name="title_point">Point</string>
+    <string name="title_scoreDisp">Score Display</string>
+    <string name="title_start">Start</string>
+    <string name="nohandi">-</string>
+    <string name="toast_input_player">Input Players</string>
+    <string name="toast_input_9ball">Last one must be 9Ball</string>
+    <string name="default_set_count">5</string>
+    <string name="scoreDisplay_No">No Score Display</string>
+    <string name="scoreDisplay_Last">Display at the End</string>
+    <string name="scoreDisplay_All">Display at All</string>
+    <string name="rack5">5</string>
+    <string name="rack10">10</string>
+
+    <!-- ゲーム画面 -->
+    <string name="game_start">Start</string>
+    <string name="switch_order">Change Order</string>
+    <string name="raceTo">Race to</string>
+    <string name="maxInning">Inning</string>
+    <string name="deadBall">Dead</string>
+    <string name="msg_delete_resume_game">The resume data will be deleted\n OK ? </string>
+    <string name="msg_game_quit">Quit?</string>
+    <string name="msg_resister_player">Please register more than 2 players</string>
+    <string name="msg_first_resister">Please register more than 2 players\n
+        Setting -> Player List -> Add</string>
+    <string name="msg_share_file">Share ?</string>
+    <string name="msg_rerack_confirm">New rack ?</string>
+    <string name="msg_score_analyze">Analyze Score</string>
+    <string name="msg_rematch">One more</string>
+    <string name="msg_ball_got">Points</string>
+    <string name="msg_ball_del">Delete</string>
+    <string name="menu_light">Back Light</string>
+    <string name="menu_undo">Undo</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_quit">Quit</string>
+    <string name="menu_rematch">One More Game</string>
+    <string name="menu_continue">Continue</string>
+    <string name="menu_score_analyze">Analyze Score</string>
+    <string name="menu_bowladon">Tweet to @heybowla</string>
+    <string name="quit_complete">Quit</string>
+    <string name="quit_suspend">Suspend</string>
+    <string name="strike">Strike</string>
+    <string name="spare">Spare</string>
+    <string name="gutter">Gutter</string>
+    <string name="shootRate">Shooting</string>
+    <string name="highRun">H.R.</string>
+    <string name="inning">Inning</string>
+    <string name="rack">Rack</string>
+    <string name="rackTotal">Total</string>
+    <string name="totalPoint">Point</string>
+    <string name="average">A.V.G.</string>
+    <string name="team_point">Team Point</string>
+    <string name="total_time">Total Time</string>
+    <string name="on_table">On Table</string>
+    <string name="turn">Turn</string>
+    <string name="breakChange">Break Change</string>
+    <string name="pocket">Pocket</string>
+    <string name="point">Point</string>
+    <string name="safety">Safety</string>
+    <string name="foul">Foul</string>
+    <string name="break_foul">Illegal Break</string>
+    <string name="change_player">Change Turn</string>
+    <string name="nextRack">Next Rack</string>
+    <string name="nextRunout">Break Run Out</string>
+    <string name="nextHalfcut">Half</string>
+    <string name="nextNormal">Normal</string>
+    <string name="point_separator">"  -  "</string>
+    <string name="total">F</string>
+    <string name="history">History</string>
+    <string name="number1">1</string>
+    <string name="number2">2</string>
+    <string name="number3">3</string>
+    <string name="number4">4</string>
+    <string name="number5">5</string>
+    <string name="number6">6</string>
+    <string name="number7">7</string>
+    <string name="number8">8</string>
+    <string name="number9">9</string>
+    <string name="number10">10</string>
+
+    <!-- 設定メニュー -->
+    <string name="back_to_menu">Back To Menu</string>
+    <string name="config_color">Color</string>
+    <string name="config_base_color">Base Color</string>
+    <string name="config_theme_color">Theme Color</string>
+    <string name="config_display">Display</string>
+    <string name="config_screen_wake">Screen Wake Lock</string>
+
+    <!-- アラート -->
+    <string name="alert_numcheck_error">Parse Error</string>
+    <string name="alert_history_resume_error">Sorry. Some error occuered</string>
+
+    <!-- キー -->
+    <string name="key_id">id</string>
+    <string name="key_name">name</string>
+    <string name="key_modify">isModify</string>
+    <string name="key_game_kind">gameKind</string>
+    <string name="key_from_main">isFromMain</string>
+    <string name="key_from_history">isFromHistory</string>
+    <string name="key_game_condition">gameCondition</string>
+    <string name="key_game_info">gameInfo</string>
+
+    <!-- 画像説明 -->
+    <string name="info_icon">info icon</string>
+    <string name="user_icon">user icon</string>
+    <string name="ball_icon">ball icon</string>
+    <string name="button_icon">button icon</string>
+    <string name="shift_icon">shift icon</string>
+    <string name="font_icon">font</string>
+    <string name="dummy_icon">dummy icon</string>
+    <string name="normal_icon">normal icon</string>
+
+    <!-- セッティング -->
+    <string name="nodata">No Data</string>
+    <string name="toast_add_complete">is added in the list</string>
+    <string name="toast_modify_complete">is changed</string>
+    <string name="toast_delete_complete">is deleted</string>
+    <string name="alert_title_input_error">input error</string>
+    <string name="alert_check_error">input Name</string>
+    <string name="alert_commit_error">regist error</string>
+    <string name="alert_db_error">DB error</string>
+    <string name="alert_title_add">Add</string>
+    <string name="hint_name">Name</string>
+    <string name="alert_item_modify">Modify</string>
+    <string name="alert_item_delete">Delete</string>
+    <string name="alert_item_detail">Detail</string>
+    <string name="alert_title_delete_confirm">Delete ?</string>
+    <string name="filter">FILTER</string>
+    <string name="nofilter">ALL(NO FILTER)</string>
+    <string name="filterName">Player\'s Name</string>
+    <string name="filterGame">Game Kind</string>
+
+</resources>

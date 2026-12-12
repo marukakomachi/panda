@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" >
+
+    <PreferenceCategory android:title="@string/config_display" >
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="@string/config_screen_wake"
+            android:title="@string/config_screen_wake" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/config_color" >
+        <ListPreference
+            android:defaultValue="@string/base_color_black"
+            android:dialogTitle="@string/config_base_color"
+            android:entries="@array/base_colors"
+            android:entryValues="@array/base_colors"
+            android:key="@string/config_base_color"
+            android:title="@string/config_base_color" />
+        <ListPreference
+            android:defaultValue="@string/color6"
+            android:dialogTitle="@string/config_theme_color"
+            android:entries="@array/theme_colors"
+            android:entryValues="@array/theme_colors"
+            android:key="@string/config_theme_color"
+            android:title="@string/config_theme_color" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

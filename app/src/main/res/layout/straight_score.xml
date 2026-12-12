@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/linear_fill"
+    android:layout_width="wrap_content"
+    android:orientation="vertical" >
+
+    <TextView
+        android:id="@+id/inningNo"
+        style="@style/text_Frame_Num"
+        android:layout_width="60dip"
+        android:layout_height="25dip" />
+
+    <TextView
+        android:id="@+id/score_A"
+        style="@style/text_Frame_ScoreTotal"
+        android:layout_height="25dip"
+        android:background="@drawable/bg_gray" />
+
+    <TextView
+        android:id="@+id/scoreTotal_A"
+        style="@style/text_Frame_ScoreTotal"
+        android:layout_height="30dip"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/score_B"
+        style="@style/text_Frame_ScoreTotal"
+        android:layout_height="25dip"
+        android:background="@drawable/bg_gray" />
+
+    <TextView
+        android:id="@+id/scoreTotal_B"
+        style="@style/text_Frame_ScoreTotal"
+        android:layout_height="30dip"
+        android:textSize="20sp" />
+
+</LinearLayout>

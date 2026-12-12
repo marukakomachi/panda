@@ -1,0 +1,173 @@
+# PANDA 復活プロジェクト 設計・移行記録
+
+このドキュメントは、約10年以上前に作成された Eclipse ADT 時代の Android アプリ「**PANDA**」を最新の Android Studio / Gradle 環境へ復活させ、将来的な Google Play 公開まで進めるための設計記録および作業ログです。
+
+---
+
+## 1. プロジェクト概要と元ソース棚卸し（`panda.zip`）
+
+- **アプリ名**: PANDA（ビリヤードスコア管理アプリ）
+- **パッケージ名 / Application ID**: `jp.maruka.komachi`
+- **元バージョン**: `versionCode = 7` / `versionName = "1.33"`
+- **元の開発形式**: Eclipse ADT（`project.properties`: `target=android-7` / Android 2.1 相当、`AndroidManifest.xml`: `minSdkVersion="7"`, `targetSdkVersion="7"`）
+- **元ファイル規模**（`bin/`・`gen/` を除く）:
+  - Java ソース: **62 ファイル**（合計約 16,136 行、全ファイル UTF-8）
+  - レイアウト XML: **51 ファイル**
+  - 画像 / Drawable リソース: **516 ファイル**（不正ファイル名・`.9.png` なし）
+  - 効果音（`res/raw/*.ogg`）: **13 ファイル**
+  - その他リソース: `anim` 7 / `xml` 1 / `values` 6 / `values-ja` 1（`res/` 合計 595 ファイル）
+  - Assets / 外部 JAR / NDK (`.so`): **なし**
+- **依存関係・権限の調査結果**:
+  - `project.properties` に `../facebook-android-sdk/facebook` への参照記述があったが、Java / XML コード内で参照は一切ないため移植時に除外可能。
+  - 旧 Support Library（`android.support.*`）・HTTP 通信・外部ストレージ操作は未使用。標準 Android SDK API と SQLite (`SQLiteOpenHelper`) のみで構成。
+  - パーミッションは `android.permission.WAKE_LOCK` のみ。
+- **画面・機能構成（`AndroidManifest.xml` より）**:
+  - **メニュー**: `MainMenuActivity`（ランチャー、`landscape`）, `GameMenuActivity`, `SettingMenuActivity`, `GameSelectActivity`
+  - **ゲーム画面（8種目＋コメントアウト1）**:
+    - 横画面（`landscape`）: `SetMatchActivity`, `BowlliardActivity`, `Apa9Activity`, `RotationActivity`, `StraightActivity`, `TakeBallsActivity`
+    - 縦画面（`portrait`）: `JapanActivity`, `CaromActivity`
+    - （Manifest 上コメントアウト済み：`SnookerActivity`）
+  - **条件設定画面（5画面）**: `SetMatchConditionActivity`, `BowlliardConditionActivity`, `Apa9ConditionActivity`, `StraightConditionActivity`, `JapanConditionActivity`
+  - **設定・マスタ・履歴（4画面）**: `ConfigActivity`（`PreferenceActivity`）, `PlayerListActivity`, `LocationListActivity`, `HistoryListActivity`（`ListActivity` 系）
+
+---
+
+## 2. 復活ロードマップ（チェックリスト）
+
+### ステップ1：新規 Gradle プロジェクトへの移植と初回ビルド確認
+- [x] 新規プロジェクトディレクトリ作成（`C:\Users\maruk\AndroidStudioProjects\Panda`）
+- [x] Gradle Wrapper（Gradle 9.6.0）および環境設定ファイルの配置
+- [x] `settings.gradle.kts` / `build.gradle.kts` / `gradle/libs.versions.toml` / `app/build.gradle.kts` 作成
+- [x] `panda.zip` から `src`（62ファイル）・`res`（595ファイル）・`AndroidManifest.xml` の抽出（Eclipse 管理ファイル・`bin/`・`gen/`・未使用 Facebook SDK 参照は除外）
+- [x] `AndroidManifest.xml` の AGP 9 / Android 12+ 最小対応（`package` / `versionCode` / `versionName` / `<uses-sdk>` 削除、`MainMenuActivity` に `android:exported="true"` 追加）
+- [x] リソースパースエラーの最小修正（`@+id/android:list` / `@+id/android:empty` → `@android:id/list` / `@android:id/empty`）
+- [x] `:app:assembleDebug` ビルド成功・`app-debug.apk` 生成確認
+
+### ステップ2：最新 Android 端末での動作安定化（重要不具合の修正）
+- [x] **`PandaActivity` / `EntryListActivity` の `MediaPlayer` リーク対策（優先度：高）**
+  - 現状：`PandaActivity.onCreate()` や `EntryListActivity.onCreate()` で画面遷移のたびに `MediaPlayer.create(...)` を生成しており、古いインスタンスの `release()` も行われていなかった。
+  - 対策：アプリ全体で共有する `SoundPool` ベースの `SoundEffectManager` / `SoundEffect`（`jp.maruka.komachi.sound`）へ移行し、`pauseSound()` も `stopInterruptible()` に置換した。
+- [x] **SQLite `Cursor` クローズ漏れ・DAO の `Activity` コンテキスト保持解消（優先度：高）**
+  - 現状：実機 Logcat 上で `W/System: A resource failed to call AbstractCursor.close.` が複数回発生。`EntryInfoDao` / `HistoryInfoDao` で `Cursor` をクローズせず、`EntryInfoDao` コンストラクタが渡された `Activity` コンテキストをそのまま保持していた。
+  - 対策：`EntryInfoDao` と `HistoryInfoDao` の全クエリで `try (Cursor ...)` により `Cursor` を確実にクローズし、`EntryInfoDao` では `getApplicationContext()` を使用、`save()` 内も既存の `SQLiteDatabase` を引き継ぐよう修正した。
+- [x] **`MatchActivity` の非推奨 `WakeLock` 整理（優先度：中）**
+  - 現状：`PowerManager.SCREEN_DIM_WAKE_LOCK`（非推奨）と `WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON` が併用されており、`switchLight()` に文字列の `==` 比較バグもあった。
+  - 対策：`FLAG_KEEP_SCREEN_ON` に統一し、`PowerManager` / `WakeLock` 処理・`AndroidManifest.xml` の `WAKE_LOCK` パーミッションを削除。`setScreenBackLight()` の初期値・null 安全化と `switchLight()` の `.equals()` 比較も修正した。
+- [ ] **エミュレータ／実機での全画面動作確認（優先度：高）**
+  - メニュー、プレイヤー／場所登録、各種目スコア入力、履歴保存・復元、共有（`ACTION_SEND`）の動作を通しで確認する（エミュレータ `Pixel_10` API 37＋Xiaomi 相当解像度での主要画面表示確認は完了、ユーザー実機での最終確認および `ACTION_SEND` 共有確認待ち）。
+- [x] **Android 15+ Edge-to-Edge・画面サイズ／切り欠き対応（優先度：中）**
+  - 現状：`compileSdk = 37` / `targetSdk = 37` かつ `android:Theme` / `Theme_Black_NoTitleBar` 世代のレイアウト（`dip` 固定余白・`ViewSetting.getFullWidth()/getHeight()` の非推奨 `Display.getWidth()/getHeight()` 使用）。
+  - 対策：`WindowInsetsHelper` による `systemBars | displayCutout` パディングおよびノート背景（`main_back`）の内側適用、`ViewSetting` の `WindowMetrics` 対応、Material `NoActionBar` テーマ群（`main_theme` / `game_theme_black` / `game_theme_light`）導入と `MatchActivity` / `ConfigActivity` の `setTheme()` タイミング修正、各レイアウト余白・`GameSelect` 6列×2行化・`japan_condition` ラジオ幅調整、および `BallProgress` / `ProgressCircle` の属性値小数パース修正を実施した。
+- [ ] **戻る操作の整理（優先度：低〜中）**
+  - `MatchActivity` 等の `onKeyDown(KeyEvent.KEYCODE_BACK)` を確認し、将来の予測型戻るジェスチャー（Predictive Back）に備える。
+
+### ステップ3：コード・UI の段階的モダン化（任意）
+- [ ] レイアウト XML の `fill_parent`（31 ファイル）を `match_parent` に整理、Android 2.x 世代のテーマ（`android:Theme`, `Theme_Black_NoTitleBar`, `Theme.Dialog`）の見直し
+- [ ] `ConfigActivity`（`PreferenceActivity`）や `ListActivity` 系（`PlayerListActivity`, `LocationListActivity`, `HistoryListActivity` 等、計7箇所参照）の AndroidX（`AppCompatActivity` / `PreferenceFragmentCompat` / `RecyclerView` または Jetpack Compose）への段階的移行検討
+- [ ] スコア計算ロジック（`ApaScoreAnalyzer`, `BowlliardScoreAnalyzer`, `StraightScoreAnalyzer`, `game/data/*`）に対する JUnit 単体テストの追加
+- [x] Git リポジトリ初期化（`git init`）と段階ごとのコミット運用開始
+
+### ステップ4：Google Play 公開準備（将来的）
+- [ ] **公開形態の決定**:
+  - 当時のアプリを「上書き更新」する場合：**当時の署名キー（Keystore `.jks`）と `applicationId = "jp.maruka.komachi"`** が必須。
+  - 署名キーを紛失している、または別アプリとして出す場合：新しい `applicationId` と新しい署名キー（Play App Signing）で新規公開。
+- [ ] アプリアイコンの現代化（Adaptive Icon：`mipmap-anydpi-v26` + 前面/背面レイヤー、Play ストア用 512x512 アイコン）
+- [ ] 公開時点の Google Play 対象 API レベル要件（`targetSdk`）および 16KB ページサイズ・各種ポリシーの再確認
+- [ ] リリースビルド（`:app:bundleRelease` / AAB 形式）生成と R8 難読化設定（`optimization { enable = true }` 時の動作確認）
+- [ ] Play Console 登録作業（ストア掲載情報、プライバシーポリシー、データセーフティ申告など）
+
+---
+
+## 3. 設計判断と実施ログ（ステップ1）
+
+### 採用した構成・バージョンとその理由
+| 項目 | 設定値 | 採用理由 |
+| --- | --- | --- |
+| プロジェクト配置 | `C:\Users\maruk\AndroidStudioProjects\Panda` | 既存の実験用 `MyApplication` と分離し、独立した管理・Git 運用ができるようにするため |
+| Gradle / AGP | Gradle `9.6.0` / AGP `9.4.1` | 同環境の Android Studio テンプレート（`MyApplication`）で動作実績があり、ローカル環境と整合しているため |
+| Java 設定 | ビルド実行 JDK 25 (`Studio JBR`) / `sourceCompatibility` & `targetCompatibility = VERSION_11` / UTF-8 | AGP 9 系の標準構成に合わせつつ、既存 Java ソースを無改造でコンパイル可能にするため |
+| SDK バージョン | `compileSdk = 37`, `targetSdk = 37`, `minSdk = 24` | インストール済み SDK（`android-37.0`）を使用し、現行 Android 端末（Android 7.0 以降）をカバーするため |
+| ID / バージョン | `namespace = "jp.maruka.komachi"`, `applicationId = "jp.maruka.komachi"`, `versionCode = 7`, `versionName = "1.33"` | 元アプリのメタ情報をそのまま引き継ぐため（新規公開する場合はステップ4で変更可） |
+| 外部依存関係 | `testImplementation(libs.junit)` のみ | 元のソースが標準 SDK のみで書かれており、ステップ1では不要な AndroidX / Material 依存を入れず最小構成で通すため |
+
+### ステップ1で加えた変更点一覧
+1. **除外したファイル・設定**
+   - Eclipse 管理・生成物（`bin/`, `gen/`, `.project`, `.classpath`, `project.properties`, `proguard.cfg`, `lint.xml`, `.gitignore`）を除外。
+   - `project.properties` に残っていた `facebook-android-sdk` 参照は実使用がないため除外。
+2. **`app/src/main/AndroidManifest.xml`**
+   - `<manifest>` から `package="jp.maruka.komachi"`, `android:versionCode="7"`, `android:versionName="1.33"` を削除（`app/build.gradle.kts` へ移管）。
+   - `<uses-sdk android:minSdkVersion="7" android:targetSdkVersion="7" />` を削除（`app/build.gradle.kts` へ移管）。
+   - `<activity android:name=".MainMenuActivity" ...>` に `android:exported="true"` を追加（Android 12+ / `targetSdk >= 31` で `<intent-filter>` を持つコンポーネントに必須）。
+3. **レイアウト XML の修正（リソースパーサーエラー対応）**
+   - 対象ファイル：`app/src/main/res/layout/historylist.xml`, `locationlist.xml`, `playerlist.xml`
+   - 内容：`android:id="@+id/android:list"` → `android:id="@android:id/list"`、`android:id="@+id/android:empty"` → `android:id="@android:id/empty"`（各ファイル 2 箇所、計 6 箇所）。
+   - 理由：AGP 9 の `parseDebugLocalResources` ではリソース名に `:` を含む `@+id/android:...` がバリデーションエラー（`':' is not a valid resource name character`）になるため、標準のシステム ID 参照形式へ修正。
+   - Java ソースファイル（62 ファイル）はステップ1では一切未変更。
+
+### ビルド検証結果（ステップ1）
+- **実施日時**: 2026-12-12
+- **実行コマンド**:
+  ```powershell
+  $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+  $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
+  .\gradlew.bat :app:assembleDebug --no-daemon
+  ```
+- **結果**: `BUILD SUCCESSFUL in 34s`（終了コード `0`）
+- **成果物**: `app/build/outputs/apk/debug/app-debug.apk`（`4,194,193` bytes）
+- **コンパイル時の警告・ノート**:
+  - `compileDebugJavaWithJavac` にて、非推奨（deprecated）API の使用・オーバーライドに関するノートが出力（例：`PreferenceActivity`, `ListActivity`, `PowerManager.SCREEN_DIM_WAKE_LOCK`, `Display.getWidth()/getHeight()`, `ViewGroup.LayoutParams.FILL_PARENT` 等）。これらはステップ2以降で順次解消予定。
+
+---
+
+## 4. 今後の作業ログ用テンプレート（ステップ2以降）
+
+```markdown
+### YYYY-MM-DD: ステップX - 作業タイトル
+- **目的**: 
+- **変更ファイル**:
+  - `...`: 変更概要
+- **確認コマンド / テスト結果**:
+  - 
+- **残課題 / メモ**:
+  - 
+```
+
+### 2026-12-12: ステップ2 - 動作安定化（効果音 SoundPool 化・Cursor リーク修正・WakeLock 整理）
+- **目的**:
+  - 実機（Xiaomi `2407FPN8ER` / Android 16）初回確認時の Logcat で検出された `MediaPlayer finalized without being released` および `A resource failed to call AbstractCursor.close.` の解消、ならびに非推奨 `WakeLock` と `WAKE_LOCK` パーミッションの整理。
+- **変更ファイル**:
+  - `app/src/main/java/jp/maruka/komachi/sound/SoundEffectManager.java`（新規）: アプリ全体で 1 回だけ 13 効果音をロードする `SoundPool` シングルトンを実装（`AudioAttributes.USAGE_GAME` / `CONTENT_TYPE_SONIFICATION`）。
+  - `app/src/main/java/jp/maruka/komachi/sound/SoundEffect.java`（新規）: 既存の `se_*.start()` 呼び出し互換用の再生ハンドルクラスを追加。
+  - `app/src/main/java/jp/maruka/komachi/PandaActivity.java` / `entry/EntryListActivity.java`: `MediaPlayer.create(...)` を `SoundEffectManager` 経由の `SoundEffect` 参照へ移行。
+  - `app/src/main/java/jp/maruka/komachi/game/JapanActivity.java` / `SetMatchActivity.java` / `condition/ConditionActivity.java` / `condition/JapanConditionActivity.java`: 不要になった `isPlaying()` / `seekTo(0)` 呼び出しを整理。
+  - `app/src/main/java/jp/maruka/komachi/game/MatchActivity.java`: `pauseSound()` を `SoundEffectManager.stopInterruptible()` に統一。`PowerManager` / `WakeLock` を削除して `FLAG_KEEP_SCREEN_ON` に統一し、`onResume()` での反映・設定初期値読み出し・`switchLight()` の `.equals()` 比較修正を実施。
+  - `app/src/main/AndroidManifest.xml`: 不要になった `android.permission.WAKE_LOCK` を削除。
+  - `app/src/main/java/jp/maruka/komachi/db/access/EntryInfoDao.java` / `HistoryInfoDao.java`: 全 `Cursor` 取得箇所を `try-with-resources` で自動クローズ化し、`EntryInfoDao` の `Context` 保持を `getApplicationContext()` ベースに修正、`save()` 内で既存 `SQLiteDatabase` を使うように改善。
+- **確認コマンド / テスト結果**:
+  - `.\gradlew.bat :app:assembleDebug --no-daemon`: `BUILD SUCCESSFUL in 29s`（終了コード `0`）。
+  - ソース全文検索（`MediaPlayer|WakeLock|PowerManager|WAKE_LOCK`）: コード上の残存参照ゼロを確認。
+  - 実機（Xiaomi `2407FPN8ER`, `AES4EYS8I78TOR9D`, Android 16）へのデプロイ・起動確認：`MainMenuActivity` が正常起動し、Logcat 上で `MediaPlayer finalized without being released`・`AbstractCursor.close` 警告・クラッシュがすべてゼロであることを確認。`adb shell dumpsys package jp.maruka.komachi` で `WAKE_LOCK` 権限が削除されたことを確認。
+- **残課題 / メモ**:
+  - 実機での全画面手動操作（各種目スコア入力、リスト追加・削除・履歴参照、ライト切替ボタン、`ACTION_SEND` 共有）の網羅確認と、Android 15+/16 の Edge-to-Edge・切り欠き対応、予測型戻るジェスチャー対応が残っている。
+
+### 2026-12-13: ステップ2 - Edge-to-Edge・レイアウトはみ出し修正と `TakeBallsActivity` クラッシュ修正
+- **目的**:
+  - 実機確認時に報告された「Player List / Location List のノート背景からはみ出す表示」「各ゲーム Condition 画面のはみ出し」「スコア入力画面のはみ出し」の解消、ならびにエミュレータ検証中に発覚した API 37 での黒画面問題（`MatchActivity`）および `TakeBallsActivity` 起動時クラッシュの修正。
+- **変更ファイル**:
+  - `app/src/main/java/jp/maruka/komachi/view/util/WindowInsetsHelper.java`（新規）: `systemBars() | displayCutout()` インセット（API 30+ `WindowInsets.Type` / API 24–29 フォールバック）を `android.R.id.content` に適用し、システムバー文字色制御とノート背景 `R.drawable.main_back` のパディング内ルート View への適用を集約。
+  - `app/src/main/java/jp/maruka/komachi/view/util/ViewSetting.java`: 非推奨 `Display.getWidth()/getHeight()` を廃止し、`WindowMetrics`（API 30+）ベースでシステムバー・切り欠き除外後の利用可能サイズを返すよう更新。
+  - `app/src/main/res/values/themes.xml`: Material `NoActionBar` ベースの `main_theme`・`game_theme_black`・`game_theme_light` を定義（ノート画面の背景外枠を黒に固定し、`main_back` の画面端張り付きを解消）。
+  - `app/src/main/AndroidManifest.xml`: 各ゲーム `Activity` と `ConfigActivity` に `@style/game_theme_black` を付与。
+  - `app/src/main/java/jp/maruka/komachi/PandaActivity.java` / `entry/EntryListActivity.java`: `onContentChanged()` で `WindowInsetsHelper.applyWindowInsets(...)` を自動適用。
+  - `app/src/main/java/jp/maruka/komachi/game/MatchActivity.java` / `ConfigActivity.java`: `setTheme(...)` を `super.onCreate()` より前に移動して `R.style.game_theme_black` / `R.style.game_theme_light` を正しく反映（API 37 で `SetMatchActivity`・`BowlliardActivity`・`RotationActivity` が黒画面になる問題を解消）し、`WindowInsetsHelper` と連動。
+  - `app/src/main/res/layout/playerlist.xml` / `locationlist.xml` / `historylist.xml` / `codition_base.xml` / `setmatch_condition.xml` / `straight_condition.xml` / `bowlliard_condition.xml` / `game_menu.xml` / `setting_menu.xml`: `main_back.png` の上部リング穴・下部破れ縁と重ならないよう上下マージンおよび `btn_game_start` 位置を調整。
+  - `app/src/main/res/layout/game_select.xml`: `GridView` を `numColumns="6"`・`layout_height="175dip"`・`layout_marginTop="70dip"` に調整し、全 12 種目（`3-Carom` / `Japan` を含む）が 2 行に収まるよう修正。
+  - `app/src/main/res/layout/japan_condition.xml`: `Rack` ラベルと `scoreDisplay`（`rack5` / `rack10`）の横幅固定（`150dip`）による `"10"` 潰れを解消するため、水平 `LinearLayout` でまとめ `wrap_content` + `singleLine="true"` 化。
+  - `app/src/main/java/jp/maruka/komachi/view/BallProgress.java` / `ProgressCircle.java`: AAPT2 / 現行 Android が `radius="9dip"` 等を `"9.0dip"` と返すため `Integer.valueOf` が `NumberFormatException` となり `TakeBallsActivity` が起動直後にクラッシュしていた問題を `Float.parseFloat` + `Math.round` パースへ修正。
+- **確認コマンド / テスト結果**:
+  - `.\gradlew.bat :app:assembleDebug --no-daemon`: `BUILD SUCCESSFUL in 36s`（終了コード `0`）。
+  - `Pixel_10` エミュレータ（API 37, `1080x2424`, `420dpi`, カメラ切り欠き `142px`）でのスクリーンショット確認：メニュー、プレイヤー/場所/履歴一覧、種目選択（12種目）、全条件設定（`Japan` 修正後含む）、全対応ゲーム画面（`TakeBallsActivity` 修正後含む）、`ConfigActivity` で切欠き・バー被り・はみ出しなし。
+  - Xiaomi 実機相当の仮想表示設定（`wm size 1220x2712` / `wm density 520`、論理解像度約 `375dp x 834dp`）でのスポット確認（`PlayerListActivity`, `Apa9ConditionActivity`, `TakeBallsActivity`）：見切れ・重なりなし（確認後に `wm size reset` / `wm density reset` 済み）。
+  - Logcat（`AndroidRuntime:E`）確認：`jp.maruka.komachi` 起因の例外・クラッシュゼロ。
+- **残課題 / メモ**:
+  - 実機（Xiaomi `2407FPN8ER`）での最終視覚・操作確認（`ACTION_SEND` 共有・ライト切替含む）、および戻る操作の整理（Predictive Back 対応）が残っている。

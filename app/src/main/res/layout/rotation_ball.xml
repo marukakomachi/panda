@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/layout"
+    android:minWidth="250dip"
+    android:orientation="vertical" >
+
+    <TextView
+        android:id="@+id/player_name"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dip"
+        android:layout_marginLeft="10dip"
+        android:textColor="@color/Black" />
+
+    <LinearLayout
+        style="@style/linear_fill"
+        android:layout_gravity="center|bottom"
+        android:layout_margin="5dip"
+        android:gravity="center|center_vertical"
+        android:orientation="horizontal" >
+
+        <ImageView
+            android:id="@+id/image_1ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool1_mini" />
+
+        <ImageView
+            android:id="@+id/image_2ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool2_mini" />
+
+        <ImageView
+            android:id="@+id/image_3ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool3_mini" />
+
+        <ImageView
+            android:id="@+id/image_4ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool4_mini" />
+
+        <ImageView
+            android:id="@+id/image_5ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool5_mini" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/linear_fill"
+        android:layout_gravity="center|bottom"
+        android:layout_margin="5dip"
+        android:gravity="center|center_vertical"
+        android:orientation="horizontal" >
+
+        <ImageView
+            android:id="@+id/image_6ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool6_mini" />
+
+        <ImageView
+            android:id="@+id/image_7ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool7_mini" />
+
+        <ImageView
+            android:id="@+id/image_8ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool8_mini" />
+
+        <ImageView
+            android:id="@+id/image_9ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool9_mini" />
+
+        <ImageView
+            android:id="@+id/image_10ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool10_mini" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/linear_fill"
+        android:layout_gravity="center|bottom"
+        android:layout_margin="5dip"
+        android:gravity="center|center_vertical"
+        android:orientation="horizontal" >
+
+        <ImageView
+            android:id="@+id/image_11ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool11_mini" />
+
+        <ImageView
+            android:id="@+id/image_12ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool12_mini" />
+
+        <ImageView
+            android:id="@+id/image_13ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool13_mini" />
+
+        <ImageView
+            android:id="@+id/image_14ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool14_mini" />
+
+        <ImageView
+            android:id="@+id/image_15ball"
+            style="@style/image"
+            android:layout_width="0dip"
+            android:layout_weight="1"
+            android:contentDescription="@string/ball_icon"
+            android:src="@drawable/pool15_mini" />
+    </LinearLayout>
+
+</LinearLayout>

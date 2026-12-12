@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/layout" >
+
+    <!-- Contents -->
+
+    <FrameLayout
+        android:id="@+id/playField"
+        style="@style/linear_fill"
+        android:layout_height="fill_parent"
+        android:layout_above="@+id/footer"
+        android:layout_alignParentTop="true" >
+
+        <!-- スコア情報 -->
+
+        <LinearLayout
+            android:id="@+id/score"
+            style="@style/linear_fill"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="10dip"
+            android:orientation="vertical" />
+    </FrameLayout>
+
+    <!-- Footer -->
+
+    <LinearLayout
+        android:id="@+id/footer"
+        style="@style/footer" >
+
+        <include layout="@layout/game_footer_half" />
+    </LinearLayout>
+
+</RelativeLayout>

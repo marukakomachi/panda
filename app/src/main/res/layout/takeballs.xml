@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/layout" >
+
+    <!-- Contents -->
+
+    <FrameLayout
+        android:id="@+id/gameInfo"
+        style="@style/frame_game"
+        android:layout_above="@+id/footer"
+        android:layout_alignParentTop="true" >
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="135dip"
+            android:layout_gravity="left|top"
+            android:layout_marginLeft="100dip"
+            android:layout_marginTop="5dip" >
+
+            <LinearLayout
+                style="@style/linear_wrap"
+                android:layout_gravity="center|top" >
+
+                <ImageView
+                    android:id="@+id/logo_game_A"
+                    style="@style/image"
+                    android:contentDescription="@string/font_icon" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setCount_A"
+                style="@style/text_MM"
+                android:layout_gravity="center|top"
+                android:layout_marginTop="10dip" />
+
+            <TextView
+                android:id="@+id/plusWin_A"
+                style="@style/text_SM"
+                android:layout_gravity="center|top"
+                android:layout_marginTop="95dip" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="75dip"
+            android:layout_gravity="left|top"
+            android:layout_marginLeft="5dip"
+            android:layout_marginTop="70dip" >
+
+            <LinearLayout
+                style="@style/linear_wrap"
+                android:layout_gravity="center|top" >
+
+                <ImageView
+                    android:id="@+id/logo_ball_A"
+                    style="@style/image"
+                    android:layout_marginRight="1dip"
+                    android:contentDescription="@string/font_icon" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/ball_A"
+                style="@style/text_M"
+                android:layout_gravity="center|top"
+                android:layout_marginTop="20dip" />
+        </FrameLayout>
+
+        <jp.maruka.komachi.view.BallProgress
+            android:id="@+id/progress_A"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="left|top"
+            android:layout_marginLeft="5dip"
+            android:layout_marginTop="145dip"
+            direction="right"
+            radius="9dip" />
+
+        <LinearLayout
+            android:layout_width="200dip"
+            android:layout_height="wrap_content"
+            android:layout_gravity="left|bottom"
+            android:layout_margin="5dip" >
+
+            <ImageView
+                android:id="@+id/imgUser1"
+                style="@style/image"
+                android:layout_width="0dip"
+                android:layout_gravity="left|bottom"
+                android:layout_weight="1"
+                android:contentDescription="@string/user_icon" />
+
+            <TextView
+                android:id="@+id/name_A"
+                style="@style/text_S"
+                android:layout_width="0dip"
+                android:layout_gravity="left|bottom"
+                android:layout_marginLeft="10dip"
+                android:layout_weight="3"
+                android:ellipsize="end"
+                android:gravity="left"
+                android:scrollHorizontally="true"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="135dip"
+            android:layout_gravity="right|top"
+            android:layout_marginRight="100dip"
+            android:layout_marginTop="5dip" >
+
+            <LinearLayout
+                style="@style/linear_wrap"
+                android:layout_gravity="center|top" >
+
+                <ImageView
+                    android:id="@+id/logo_game_B"
+                    style="@style/image"
+                    android:contentDescription="@string/font_icon" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setCount_B"
+                style="@style/text_MM"
+                android:layout_gravity="center|top"
+                android:layout_marginTop="10dip" />
+
+            <TextView
+                android:id="@+id/plusWin_B"
+                style="@style/text_SM"
+                android:layout_gravity="center|top"
+                android:layout_marginTop="95dip" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="75dip"
+            android:layout_gravity="right|top"
+            android:layout_marginLeft="5dip"
+            android:layout_marginTop="70dip" >
+
+            <LinearLayout
+                style="@style/linear_wrap"
+                android:layout_gravity="center|top" >
+
+                <ImageView
+                    android:id="@+id/logo_ball_B"
+                    style="@style/image"
+                    android:contentDescription="@string/font_icon" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/ball_B"
+                style="@style/text_M"
+                android:layout_gravity="center|top"
+                android:layout_marginTop="20dip" />
+        </FrameLayout>
+
+        <jp.maruka.komachi.view.BallProgress
+            android:id="@+id/progress_B"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right|top"
+            android:layout_marginRight="5dip"
+            android:layout_marginTop="145dip"
+            direction="left"
+            radius="9dip" />
+
+        <LinearLayout
+            android:layout_width="200dip"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right|bottom"
+            android:layout_margin="5dip" >
+
+            <TextView
+                android:id="@+id/name_B"
+                style="@style/text_S"
+                android:layout_width="0dip"
+                android:layout_gravity="right|bottom"
+                android:layout_marginRight="10dip"
+                android:layout_weight="3"
+                android:ellipsize="end"
+                android:gravity="right"
+                android:scrollHorizontally="true"
+                android:singleLine="true" />
+
+            <ImageView
+                android:id="@+id/imgUser2"
+                style="@style/image"
+                android:layout_width="0dip"
+                android:layout_gravity="right|bottom"
+                android:layout_weight="1"
+                android:contentDescription="@string/user_icon" />
+        </LinearLayout>
+
+        <!-- 中央 -->
+
+        <TextView
+            style="@style/text_S"
+            android:layout_gravity="center|top"
+            android:layout_marginTop="2dip"
+            android:text="@string/raceTo" />
+
+        <TextView
+            android:id="@+id/setCountTotal"
+            style="@style/text_M"
+            android:layout_gravity="center|top"
+            android:layout_marginTop="13dip" />
+
+        <LinearLayout
+            android:id="@+id/ballCountField"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center|top"
+            android:layout_marginTop="85dip" >
+
+            <ImageView
+                android:id="@+id/ballCount_A"
+                style="@style/image"
+                android:layout_gravity="center|center_vertical"
+                android:contentDescription="@string/button_icon"
+                android:src="@drawable/finger_left" />
+
+            <TextView
+                style="@style/text_SS"
+                android:layout_gravity="center|center_vertical"
+                android:layout_marginLeft="5dip"
+                android:layout_marginRight="5dip"
+                android:drawableTop="@drawable/icon_pocket"
+                android:text="@string/pocket" />
+
+            <ImageView
+                android:id="@+id/ballCount_B"
+                style="@style/image"
+                android:layout_gravity="center|center_vertical"
+                android:contentDescription="@string/button_icon"
+                android:src="@drawable/finger_right" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/foulCountField"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center|top"
+            android:layout_marginTop="155dip" >
+
+            <ImageView
+                android:id="@+id/foulCount_A"
+                style="@style/image"
+                android:layout_gravity="center|center_vertical"
+                android:contentDescription="@string/button_icon"
+                android:src="@drawable/finger_left" />
+
+            <TextView
+                style="@style/text_SS"
+                android:layout_gravity="center|center_vertical"
+                android:layout_marginLeft="5dip"
+                android:layout_marginRight="5dip"
+                android:drawableTop="@drawable/icon_foul"
+                android:text="@string/foul" />
+
+            <ImageView
+                android:id="@+id/foulCount_B"
+                style="@style/image"
+                android:layout_gravity="center|center_vertical"
+                android:contentDescription="@string/button_icon"
+                android:src="@drawable/finger_right" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/image_set_icon"
+            style="@style/image"
+            android:layout_marginTop="60dip"
+            android:contentDescription="@string/ball_icon" />
+
+        <LinearLayout
+            style="@style/linear_fill"
+            android:layout_gravity="center|bottom"
+            android:layout_marginBottom="10dip"
+            android:baselineAligned="false"
+            android:gravity="center|center_vertical"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/totalTime"
+                style="@style/text_M"
+                android:layout_gravity="center|center_vertical"
+                android:layout_marginBottom="20dip" />
+
+            <TextView
+                android:id="@+id/new_game"
+                style="@style/text"
+                android:layout_gravity="center|center_vertical"
+                android:text="@string/menu_rematch" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Footer -->
+
+    <LinearLayout
+        android:id="@+id/footer"
+        style="@style/footer" >
+
+        <include layout="@layout/game_footer" />
+    </LinearLayout>
+
+</RelativeLayout>

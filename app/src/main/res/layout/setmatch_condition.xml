@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/layout" >
+
+    <include layout="@layout/codition_base" />
+
+    <!-- contents -->
+
+    <LinearLayout
+        android:id="@+id/raceTo"
+        style="@style/linear_wrap"
+        android:layout_gravity="right|top"
+        android:layout_marginRight="20dip"
+        android:layout_marginTop="70dip"
+        android:gravity="left" >
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_r_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_a_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_c_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="10dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_e_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_t_mini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="20dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_o_mini" />
+
+        <TextView
+            android:id="@+id/setCountTotal"
+            style="@style/text_SM"
+            android:layout_width="45dip"
+            android:gravity="center|top"
+            android:textColor="@color/Black"
+            android:textSize="30sp" />
+
+        <LinearLayout
+            style="@style/linear_fill"
+            android:layout_width="80dip"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginLeft="10dip" >
+
+            <ImageView
+                android:id="@+id/btn_setCount_plus"
+                style="@style/image_button"
+                android:layout_width="0dip"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:contentDescription="@string/button_icon"
+                android:padding="5dip"
+                android:src="@drawable/arrow_up" />
+
+            <ImageView
+                android:id="@+id/btn_setCount_minus"
+                style="@style/image_button"
+                android:layout_width="0dip"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:contentDescription="@string/button_icon"
+                android:padding="5dip"
+                android:src="@drawable/arrow_down" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/linear_fill"
+        android:layout_gravity="left|center_vertical"
+        android:layout_marginLeft="100dip"
+        android:orientation="vertical" >
+
+        <LinearLayout
+            style="@style/linear_fill"
+            android:layout_width="wrap_content"
+            android:layout_gravity="left"
+            android:baselineAligned="false" >
+
+            <TextView
+                android:id="@+id/name_A"
+                style="@style/linear_fill"
+                android:layout_width="200dip"
+                android:layout_gravity="left|center_vertical"
+                android:drawableLeft="@drawable/user_icon"
+                android:drawablePadding="10dip"
+                android:ellipsize="end"
+                android:gravity="left|center_vertical"
+                android:hint="@string/hint_player_A"
+                android:scrollHorizontally="true"
+                android:textColor="@color/Black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/handi_A"
+                style="@style/text_SM"
+                android:layout_width="140dip"
+                android:layout_gravity="left|center_vertical"
+                android:drawableLeft="@drawable/l_h_mini"
+                android:drawablePadding="20dip"
+                android:drawableRight="@drawable/arrow_up"
+                android:gravity="center|center_vertical"
+                android:text="@string/nohandi"
+                android:textColor="@color/Black" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/linear_fill"
+            android:layout_width="wrap_content"
+            android:layout_gravity="left"
+            android:layout_marginTop="15dip"
+            android:baselineAligned="false" >
+
+            <TextView
+                android:id="@+id/name_B"
+                style="@style/linear_fill"
+                android:layout_width="200dip"
+                android:layout_gravity="left|center_vertical"
+                android:drawableLeft="@drawable/user_icon"
+                android:drawablePadding="10dip"
+                android:ellipsize="end"
+                android:gravity="left|center_vertical"
+                android:hint="@string/hint_player_B"
+                android:scrollHorizontally="true"
+                android:textColor="@color/Black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/handi_B"
+                style="@style/text_SM"
+                android:layout_width="140dip"
+                android:layout_gravity="left|center_vertical"
+                android:drawableLeft="@drawable/l_h_mini"
+                android:drawablePadding="20dip"
+                android:drawableRight="@drawable/arrow_down"
+                android:gravity="center|center_vertical"
+                android:text="@string/nohandi"
+                android:textColor="@color/Black" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

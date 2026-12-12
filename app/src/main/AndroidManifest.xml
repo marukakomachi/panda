@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/launcher_03"
+        android:label="@string/app_name" >
+        <activity
+            android:name=".MainMenuActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".GameMenuActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+        <activity
+            android:name=".SettingMenuActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+        <activity
+            android:name=".GameSelectActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+
+        <!-- game -->
+        <activity
+            android:name=".game.SetMatchActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/game_theme_black" >
+        </activity>
+        <activity
+            android:name=".game.BowlliardActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/game_theme_black" >
+        </activity>
+        <activity
+            android:name=".game.Apa9Activity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/game_theme_black" >
+        </activity>
+        <activity
+            android:name=".game.RotationActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/game_theme_black" >
+        </activity>
+        <activity
+            android:name=".game.StraightActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/game_theme_black" >
+        </activity>
+        <activity
+            android:name=".game.TakeBallsActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/game_theme_black" >
+        </activity>
+        <activity
+            android:name=".game.JapanActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait"
+            android:theme="@style/game_theme_black" >
+        </activity>
+        <activity
+            android:name=".game.CaromActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait"
+            android:theme="@style/game_theme_black" >
+        </activity>
+        <!--
+        <activity
+            android:name=".game.SnookerActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+            </intent-filter>
+        </activity>
+
+
+
+        -->
+
+
+        <!-- condition -->
+        <activity
+            android:name=".game.condition.SetMatchConditionActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+        <activity
+            android:name=".game.condition.BowlliardConditionActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+        <activity
+            android:name=".game.condition.Apa9ConditionActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+        <activity
+            android:name=".game.condition.StraightConditionActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+        <activity
+            android:name=".game.condition.JapanConditionActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+
+        <!-- settings -->
+        <activity
+            android:name=".ConfigActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="unspecified"
+            android:theme="@style/game_theme_black" >
+        </activity>
+        <activity
+            android:name=".entry.PlayerListActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+        <activity
+            android:name=".entry.LocationListActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+        <activity
+            android:name=".entry.HistoryListActivity"
+            android:configChanges="keyboardHidden"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape"
+            android:theme="@style/main_theme" >
+        </activity>
+    </application>
+
+</manifest>

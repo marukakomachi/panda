@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/layout" >
+
+    <include layout="@layout/codition_base" />
+
+    <!-- contents -->
+
+    <LinearLayout
+        style="@style/linear_fill"
+        android:layout_width="wrap_content"
+        android:layout_gravity="left|top"
+        android:layout_marginLeft="100dip"
+        android:layout_marginTop="100dip"
+        android:baselineAligned="false" >
+
+        <TextView
+            android:id="@+id/name_A"
+            style="@style/linear_fill"
+            android:layout_width="200dip"
+            android:layout_gravity="left|center_vertical"
+            android:drawableLeft="@drawable/user_icon"
+            android:drawablePadding="10dip"
+            android:ellipsize="end"
+            android:gravity="left|center_vertical"
+            android:hint="@string/hint_player_A"
+            android:scrollHorizontally="true"
+            android:singleLine="true"
+            android:textColor="@color/Black"
+            android:textSize="20sp" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_s_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_k_xmini" />
+
+        <TextView
+            android:id="@+id/sk_A"
+            style="@style/text_SM"
+            android:layout_width="30dip"
+            android:layout_gravity="left|center_vertical"
+            android:gravity="center|center_vertical"
+            android:textColor="@color/Black" />
+
+        <LinearLayout
+            style="@style/linear_fill"
+            android:layout_width="100dip"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginLeft="20dip" >
+
+            <ImageView
+                android:id="@+id/btn_sk_plus_A"
+                style="@style/image_button"
+                android:layout_width="0dip"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:contentDescription="@string/button_icon"
+                android:padding="5dip"
+                android:src="@drawable/arrow_up" />
+
+            <ImageView
+                android:id="@+id/btn_sk_minus_A"
+                style="@style/image_button"
+                android:layout_width="0dip"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:contentDescription="@string/button_icon"
+                android:padding="5dip"
+                android:src="@drawable/arrow_down" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/linear_fill"
+        android:layout_width="wrap_content"
+        android:layout_gravity="left|top"
+        android:layout_marginLeft="100dip"
+        android:layout_marginTop="150dip"
+        android:baselineAligned="false" >
+
+        <TextView
+            android:id="@+id/name_B"
+            style="@style/linear_fill"
+            android:layout_width="200dip"
+            android:layout_gravity="left|center_vertical"
+            android:drawableLeft="@drawable/user_icon"
+            android:drawablePadding="10dip"
+            android:ellipsize="end"
+            android:gravity="left|center_vertical"
+            android:hint="@string/hint_player_B"
+            android:scrollHorizontally="true"
+            android:singleLine="true"
+            android:textColor="@color/Black"
+            android:textSize="20sp" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_s_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_k_xmini" />
+
+        <TextView
+            android:id="@+id/sk_B"
+            style="@style/text_SM"
+            android:layout_width="30dip"
+            android:layout_gravity="left|center_vertical"
+            android:gravity="center|center_vertical"
+            android:textColor="@color/Black" />
+
+        <LinearLayout
+            style="@style/linear_fill"
+            android:layout_width="100dip"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginLeft="20dip" >
+
+            <ImageView
+                android:id="@+id/btn_sk_plus_B"
+                style="@style/image_button"
+                android:layout_width="0dip"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:contentDescription="@string/button_icon"
+                android:padding="5dip"
+                android:src="@drawable/arrow_up" />
+
+            <ImageView
+                android:id="@+id/btn_sk_minus_B"
+                style="@style/image_button"
+                android:layout_width="0dip"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:contentDescription="@string/button_icon"
+                android:padding="5dip"
+                android:src="@drawable/arrow_down" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/inning"
+        style="@style/linear_wrap"
+        android:layout_width="330dip"
+        android:layout_gravity="left|top"
+        android:layout_marginLeft="60dip"
+        android:layout_marginTop="200dip"
+        android:gravity="left" >
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_m_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_a_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="10dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_x_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_i_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_n_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_n_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_i_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="1dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/l_n_xmini" />
+
+        <ImageView
+            style="@style/image"
+            android:layout_marginRight="30dip"
+            android:contentDescription="@string/font_icon"
+            android:src="@drawable/s_g_xmini" />
+
+        <TextView
+            android:id="@+id/textInning"
+            style="@style/text_SM"
+            android:layout_width="50dip"
+            android:gravity="center|top"
+            android:textColor="@color/Black" />
+
+        <LinearLayout
+            style="@style/linear_fill"
+            android:layout_width="100dip"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginLeft="20dip" >
+
+            <ImageView
+                android:id="@+id/btn_inning_plus"
+                style="@style/image_button"
+                android:layout_width="0dip"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:contentDescription="@string/button_icon"
+                android:padding="5dip"
+                android:src="@drawable/arrow_up" />
+
+            <ImageView
+                android:id="@+id/btn_inning_minus"
+                style="@style/image_button"
+                android:layout_width="0dip"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:contentDescription="@string/button_icon"
+                android:padding="5dip"
+                android:src="@drawable/arrow_down" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

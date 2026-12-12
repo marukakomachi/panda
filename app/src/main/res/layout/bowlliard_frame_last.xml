@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/linear_fill"
+    android:layout_width="0dip"
+    android:orientation="vertical" >
+
+    <TextView
+        android:id="@+id/scoreHead"
+        style="@style/text_Frame_Num"
+        android:layout_width="fill_parent" />
+
+    <LinearLayout style="@style/linear_fill" >
+
+        <TextView
+            android:id="@+id/score_1"
+            style="@style/text_Frame_Score" />
+
+        <TextView
+            android:id="@+id/score_2"
+            style="@style/text_Frame_Score" />
+
+        <TextView
+            android:id="@+id/score_3"
+            style="@style/text_Frame_Score" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/score"
+        style="@style/text_Frame_Score"
+        android:layout_width="fill_parent" />
+
+</LinearLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <array name="base_colors">
+        <item>@string/base_color_black</item>
+        <item>@string/base_color_white</item>
+    </array>
+    <array name="theme_colors">
+        <item>@string/color1</item>
+        <item>@string/color2</item>
+        <item>@string/color3</item>
+        <item>@string/color4</item>
+        <item>@string/color5</item>
+        <item>@string/color6</item>
+        <item>@string/color7</item>
+        <item>@string/color8</item>
+    </array>
+    <array name="scoreDisplyaItems">
+        <item>@string/scoreDisplay_Last</item>
+        <item>@string/scoreDisplay_All</item>
+        <item>@string/scoreDisplay_No</item>
+    </array>
+
+</resources>
