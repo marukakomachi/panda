@@ -8,9 +8,12 @@ import jp.maruka.komachi.db.access.ThemeColorDao;
 import jp.maruka.komachi.sound.SoundEffect;
 import jp.maruka.komachi.sound.SoundEffectManager;
 import jp.maruka.komachi.view.util.WindowInsetsHelper;
+import android.annotation.SuppressLint;
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.media.AudioManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.ViewGroup;
@@ -48,6 +51,8 @@ public class PandaActivity extends Activity {
     /** レイアウト用 */
     protected final int FP = ViewGroup.LayoutParams.FILL_PARENT;
     protected final int WC = ViewGroup.LayoutParams.WRAP_CONTENT;
+
+    private Object backInvokedCallback;
 
     /** Called when the activity is first created. */
     @Override
@@ -116,5 +121,73 @@ public class PandaActivity extends Activity {
 
     protected boolean usesLightSystemBars() {
         return false;
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        updateBackCallbackRegistration();
+    }
+
+    @Override
+    protected void onDestroy() {
+        unregisterBackCallback();
+        super.onDestroy();
+    }
+
+    protected boolean shouldInterceptBack() {
+        return false;
+    }
+
+    protected void onHandleBack() {
+    }
+
+    protected final void updateBackCallbackRegistration() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return;
+        }
+        if (shouldInterceptBack()) {
+            if (backInvokedCallback == null) {
+                backInvokedCallback = Api33BackCompat.register(this, this::onHandleBack);
+            }
+        } else {
+            unregisterBackCallback();
+        }
+    }
+
+    private void unregisterBackCallback() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backInvokedCallback != null) {
+            Api33BackCompat.unregister(this, backInvokedCallback);
+            backInvokedCallback = null;
+        }
+    }
+
+    // Fallback for API 24-32; API 33+ dispatches back via OnBackInvokedCallback.
+    @SuppressWarnings("deprecation")
+    @SuppressLint("GestureBackNavigation")
+    @Override
+    public void onBackPressed() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && shouldInterceptBack()) {
+            onHandleBack();
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    @TargetApi(Build.VERSION_CODES.TIRAMISU)
+    private static final class Api33BackCompat {
+        static Object register(Activity activity, final Runnable action) {
+            android.window.OnBackInvokedCallback callback = action::run;
+            activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback);
+            return callback;
+        }
+
+        static void unregister(Activity activity, Object callback) {
+            if (callback instanceof android.window.OnBackInvokedCallback) {
+                activity.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(
+                        (android.window.OnBackInvokedCallback) callback);
+            }
+        }
     }
 }

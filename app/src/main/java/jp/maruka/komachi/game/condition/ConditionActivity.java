@@ -21,7 +21,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
-import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
@@ -796,17 +795,14 @@ public abstract class ConditionActivity extends PandaActivity implements OnClick
         setInputCondition();
     }
 
-    /**
-     * バックキーが押されるときの対応
-     */
     @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode != KeyEvent.KEYCODE_BACK) {
-            return super.onKeyDown(keyCode, event);
-        } else {
-            backToGameSelect();
-            return false;
-        }
+    protected boolean shouldInterceptBack() {
+        return true;
+    }
+
+    @Override
+    protected void onHandleBack() {
+        backToGameSelect();
     }
 
     private void backToGameSelect() {

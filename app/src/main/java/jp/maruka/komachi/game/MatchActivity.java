@@ -19,7 +19,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.WindowManager;
@@ -352,7 +351,7 @@ public abstract class MatchActivity extends PandaActivity implements OnClickList
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (waitDialog != null) {
+        if (waitDialog != null && waitDialog.isShowing()) {
             waitDialog.dismiss();
         }
     }
@@ -366,6 +365,9 @@ public abstract class MatchActivity extends PandaActivity implements OnClickList
         if (isHistory) {
             MatchActivity.this.finish();
         } else {
+            if (quitDialog != null && quitDialog.isShowing()) {
+                return;
+            }
 
             // 確認ダイアログ生成
             quitDialog = new ColorDialog(this, themeColor);
@@ -480,22 +482,24 @@ public abstract class MatchActivity extends PandaActivity implements OnClickList
         }
     }
 
-    /**
-     * バックキーが押されるときの対応
-     */
     @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode != KeyEvent.KEYCODE_BACK) {
-            return super.onKeyDown(keyCode, event);
-        } else {
-            quit();
-            return false;
-        }
+    protected boolean shouldInterceptBack() {
+        return !isHistory;
+    }
+
+    @Override
+    protected void onHandleBack() {
+        quit();
     }
 
     @Override
     public void onDestroy() {
+        if (waitDialog != null && waitDialog.isShowing()) {
+            waitDialog.dismiss();
+        }
+        if (quitDialog != null && quitDialog.isShowing()) {
+            quitDialog.dismiss();
+        }
         super.onDestroy();
-        // MatchActivity.this.finish();
     }
 }

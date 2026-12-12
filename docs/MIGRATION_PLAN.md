@@ -54,12 +54,13 @@
   - 現状：`PowerManager.SCREEN_DIM_WAKE_LOCK`（非推奨）と `WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON` が併用されており、`switchLight()` に文字列の `==` 比較バグもあった。
   - 対策：`FLAG_KEEP_SCREEN_ON` に統一し、`PowerManager` / `WakeLock` 処理・`AndroidManifest.xml` の `WAKE_LOCK` パーミッションを削除。`setScreenBackLight()` の初期値・null 安全化と `switchLight()` の `.equals()` 比較も修正した。
 - [ ] **エミュレータ／実機での全画面動作確認（優先度：高）**
-  - メニュー、プレイヤー／場所登録、各種目スコア入力、履歴保存・復元、共有（`ACTION_SEND`）の動作を通しで確認する（エミュレータ `Pixel_10` API 37＋Xiaomi 相当解像度での主要画面表示確認は完了、ユーザー実機での最終確認および `ACTION_SEND` 共有確認待ち）。
+  - メニュー、プレイヤー／場所登録、各種目スコア入力、履歴保存・復元、共有（`ACTION_SEND`）の動作を通しで確認する（エミュレータ `Pixel_10` API 37＋Xiaomi 相当解像度での主要画面表示および戻る操作・`ACTION_SEND` 共有・バックライト切替・履歴参照の通し確認は完了、実機での上記操作の最終確認待ち）。
 - [x] **Android 15+ Edge-to-Edge・画面サイズ／切り欠き対応（優先度：中）**
   - 現状：`compileSdk = 37` / `targetSdk = 37` かつ `android:Theme` / `Theme_Black_NoTitleBar` 世代のレイアウト（`dip` 固定余白・`ViewSetting.getFullWidth()/getHeight()` の非推奨 `Display.getWidth()/getHeight()` 使用）。
   - 対策：`WindowInsetsHelper` による `systemBars | displayCutout` パディングおよびノート背景（`main_back`）の内側適用、`ViewSetting` の `WindowMetrics` 対応、Material `NoActionBar` テーマ群（`main_theme` / `game_theme_black` / `game_theme_light`）導入と `MatchActivity` / `ConfigActivity` の `setTheme()` タイミング修正、各レイアウト余白・`GameSelect` 6列×2行化・`japan_condition` ラジオ幅調整、および `BallProgress` / `ProgressCircle` の属性値小数パース修正を実施した。
-- [ ] **戻る操作の整理（優先度：低〜中）**
-  - `MatchActivity` 等の `onKeyDown(KeyEvent.KEYCODE_BACK)` を確認し、将来の予測型戻るジェスチャー（Predictive Back）に備える。
+- [x] **戻る操作の整理（優先度：低〜中）**
+  - 現状：`MainMenuActivity`・`MatchActivity`・`ConditionActivity` が非推奨パターンの `onKeyDown(KeyEvent.KEYCODE_BACK)` で戻る操作を制御しており、API 33+ の予測型戻るジェスチャー（Predictive Back）や `ColorDialog.setBackPressEnable(false)` が正しく機能しないリスクがあった。
+  - 対策：`AndroidManifest.xml` に `android:enableOnBackInvokedCallback="true"` を追加し、`PandaActivity` へ `OnBackInvokedCallback`（API 33+）および API 24–32 フォールバックを集約。各画面の `onKeyDown` を移行し、`ColorDialog.setBackPressEnable()` で `setCancelable()` / `setCanceledOnTouchOutside()` も同期するよう修正した。
 
 ### ステップ3：コード・UI の段階的モダン化（任意）
 - [ ] レイアウト XML の `fill_parent`（31 ファイル）を `match_parent` に整理、Android 2.x 世代のテーマ（`android:Theme`, `Theme_Black_NoTitleBar`, `Theme.Dialog`）の見直し
@@ -171,3 +172,25 @@
   - Logcat（`AndroidRuntime:E`）確認：`jp.maruka.komachi` 起因の例外・クラッシュゼロ。
 - **残課題 / メモ**:
   - 実機（Xiaomi `2407FPN8ER`）での最終視覚・操作確認（`ACTION_SEND` 共有・ライト切替含む）、および戻る操作の整理（Predictive Back 対応）が残っている。
+
+### 2026-12-13: ステップ2 - 戻る操作の整理（Predictive Back 対応）と機能通し検証
+- **目的**:
+  - Android 13+（API 33+）の予測型戻るジェスチャー（Predictive Back）環境で `onKeyDown(KeyEvent.KEYCODE_BACK)` が素通りし、終了確認ダイアログのバイパスや `ConditionActivity` の `GameSelectActivity` スキップ、`ColorDialog`（`setBackPressEnable(false)`）のキャンセルによる操作不能が発生しないよう、公式 Back API へ移行する。あわせて未検証だった共有（`ACTION_SEND`）・バックライト切替・履歴参照を含めて通し確認する。
+- **変更ファイル**:
+  - `app/src/main/AndroidManifest.xml`: `<application>` に `android:enableOnBackInvokedCallback="true"` を追加。
+  - `app/src/main/java/jp/maruka/komachi/PandaActivity.java`: `onStart()` / `onDestroy()`・`shouldInterceptBack()`・`onHandleBack()`・`updateBackCallbackRegistration()`・`Api33BackCompat`（`@TargetApi(33)` 隔離した `OnBackInvokedCallback` 登録）および API 24–32 用 `onBackPressed()` フォールバックを実装。
+  - `app/src/main/java/jp/maruka/komachi/MainMenuActivity.java`: `onKeyDown(KEYCODE_BACK)` を廃止し `shouldInterceptBack()` / `onHandleBack()` に移行。終了確認ダイアログの多重表示防止と `onDestroy()` での `dismiss()` を追加。
+  - `app/src/main/java/jp/maruka/komachi/game/MatchActivity.java`: `!isHistory` 時のみ戻る操作を横取りするよう移行（履歴参照時は直接戻る）。`waitDialog` / `quitDialog` の `isShowing()` ガードと `onDestroy()` でのクリーンアップを追加。
+  - `app/src/main/java/jp/maruka/komachi/game/condition/ConditionActivity.java`: `onKeyDown(KEYCODE_BACK)` を廃止し、`shouldInterceptBack()` / `onHandleBack()` 経由で `backToGameSelect()` を実行するよう移行。
+  - `app/src/main/java/jp/maruka/komachi/view/ColorDialog.java`: `setBackPressEnable(boolean enable)` 内で `setCancelable(enable)`・`setCanceledOnTouchOutside(enable)` も更新するよう修正（API 33+ の `Dialog` 戻る制御・外タップでの操作不能を防止）。
+- **確認コマンド / テスト結果**:
+  - `.\gradlew.bat :app:assembleDebug --no-daemon`: `BUILD SUCCESSFUL in 54s`（終了コード `0`）。
+  - `Pixel_10` エミュレータ（API 37）自動 E2E 検証（`T1`〜`T6` 全項目パス）：
+    - `T1`: `MainMenuActivity` で戻る実行 → 終了確認ダイアログ表示、Cancel でメニューに留まることを確認。
+    - `T2`: `ConditionActivity` の `name_A` 選択ダイアログ（`backPressEnable = false`）表示中に戻る実行 → 閉じずに維持され、Cancel 後に `name_A` ボタンが引き続き反応することを確認。
+    - `T3`: `ConditionActivity` で戻る実行 → `GameSelectActivity` へ戻ることを確認。
+    - `T4`: `MatchActivity`（`SetMatchActivity`）でバックライト切替（`btn_light` 2回）・共有（`btn_share` → `ChooserActivityLauncher` 起動 → 戻る後に `waitDialog` 解消）・戻る実行（終了確認ダイアログ表示 → OK で `GameMenuActivity` へ戻る）を確認。
+    - `T5`: `HistoryListActivity` 長押し → Detail → 履歴 `MatchActivity`（`isHistory == true`）で戻る実行 → 終了確認ダイアログを出さずに `HistoryListActivity` へ直接戻ることを確認。
+    - `T6`: Logcat で `FATAL EXCEPTION`・`AndroidRuntime`・`WindowLeaked` がゼロであることを確認。
+- **残課題 / メモ**:
+  - 実機（Xiaomi `2407FPN8ER`）での最終操作確認（共有・戻る操作など）後、ステップ3（UI/コードの段階的モダン化・単体テスト）またはステップ4（Google Play 公開準備）へ進む。

@@ -3,7 +3,6 @@ package jp.maruka.komachi;
 import jp.maruka.komachi.view.ColorDialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.KeyEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.LinearLayout;
@@ -105,6 +104,9 @@ public class MainMenuActivity extends PandaActivity implements OnClickListener {
      * ゲームを終了する
      */
     protected void quit() {
+        if (quitDialog != null && quitDialog.isShowing()) {
+            return;
+        }
         // 確認ダイアログ生成
         quitDialog = new ColorDialog(this, themeColor);
         quitDialog.setTitle(getString(R.string.msg_exit));
@@ -127,16 +129,21 @@ public class MainMenuActivity extends PandaActivity implements OnClickListener {
         quitDialog.show();
     }
 
-    /**
-     * バックキーが押されるときの対応
-     */
     @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode != KeyEvent.KEYCODE_BACK) {
-            return super.onKeyDown(keyCode, event);
-        } else {
-            quit();
-            return false;
+    protected boolean shouldInterceptBack() {
+        return true;
+    }
+
+    @Override
+    protected void onHandleBack() {
+        quit();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (quitDialog != null && quitDialog.isShowing()) {
+            quitDialog.dismiss();
         }
+        super.onDestroy();
     }
 }

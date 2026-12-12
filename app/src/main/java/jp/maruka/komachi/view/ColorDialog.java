@@ -108,6 +108,8 @@ public class ColorDialog extends Dialog {
 
     public void setBackPressEnable(boolean enable) {
         backPressEnable = enable;
+        setCancelable(enable);
+        setCanceledOnTouchOutside(enable);
     }
 
     @Override
