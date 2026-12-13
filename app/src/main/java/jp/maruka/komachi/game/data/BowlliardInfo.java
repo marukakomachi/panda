@@ -2,8 +2,9 @@ package jp.maruka.komachi.game.data;
 
 import java.io.Serializable;
 
-@SuppressWarnings("serial")
 public class BowlliardInfo extends MatchInfo {
+
+    private static final long serialVersionUID = 6704198484617215950L;
 
     public static int strikeNum = 10;
     public static int maxInning = 9;
@@ -304,6 +305,7 @@ public class BowlliardInfo extends MatchInfo {
      * フレーム毎の情報を管理するクラス
      */
     public class BowlliardFrameData implements Serializable {
+        private static final long serialVersionUID = 360816883814566096L;
         private int frameNumber;
         private Integer point1st;
         private Integer point2nd;

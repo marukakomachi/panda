@@ -3,8 +3,9 @@ package jp.maruka.komachi.game.data;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-@SuppressWarnings("serial")
 public class CaromInfo extends MatchInfo {
+
+    private static final long serialVersionUID = -6660987902740152422L;
 
     public static final int PLAYER_COUNT = 2;
     public static final int INDEX_A = 0;

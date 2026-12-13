@@ -2,8 +2,9 @@ package jp.maruka.komachi.db.data;
 
 import jp.maruka.komachi.db.access.GameInfoDao;
 
-@SuppressWarnings("serial")
 public class GameInfo extends EntryInfo {
+
+    private static final long serialVersionUID = 6589870289546043553L;
 
     // プロパティ
     private int gameIconId;

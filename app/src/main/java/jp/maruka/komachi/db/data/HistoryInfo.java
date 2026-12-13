@@ -3,8 +3,9 @@ package jp.maruka.komachi.db.data;
 import jp.maruka.komachi.db.SqlHelper;
 import jp.maruka.komachi.game.data.MatchInfo;
 
-@SuppressWarnings("serial")
 public class HistoryInfo extends EntryInfo {
+
+    private static final long serialVersionUID = 6742904225717102101L;
 
     public static final String TABLE_NAME = "history";
 

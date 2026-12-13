@@ -2,8 +2,9 @@ package jp.maruka.komachi.game.data;
 
 import java.io.Serializable;
 
-@SuppressWarnings("serial")
 public class Apa9Info extends MatchInfo {
+
+    private static final long serialVersionUID = -4458030811452412734L;
 
     public static final String DEFALUT_SK = "5";
     public static final String DEFALT_INNING_NUM = "40";
@@ -306,6 +307,7 @@ public class Apa9Info extends MatchInfo {
      * 1イニングのスコア
      */
     public class InningScore implements Serializable {
+        private static final long serialVersionUID = -5452544039524500984L;
         // ショット回数の最大値　Sk9が１イニングで取り切っても9*7+5 = 68が最大
         private static final int maxShotCount = 69;
         // NoScore

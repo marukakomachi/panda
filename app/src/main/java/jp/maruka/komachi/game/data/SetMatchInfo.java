@@ -1,7 +1,8 @@
 package jp.maruka.komachi.game.data;
 
-@SuppressWarnings("serial")
 public class SetMatchInfo extends MatchInfo {
+
+    private static final long serialVersionUID = -3395630595344943608L;
 
     private static final String NOT_YET = "-";
     private static final String A_GOT = "A";

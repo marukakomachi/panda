@@ -68,14 +68,14 @@
 - [x] スコア計算ロジック（`ApaScoreAnalyzer`, `BowlliardScoreAnalyzer`, `StraightScoreAnalyzer`, `game/data/*`）に対する JUnit 単体テストの追加（6 テストクラス・19 ケース全パス、`TakeBallsInfo` / `BowlliardScoreAnalyzer` の不具合修正含む）
 - [x] Git リポジトリ初期化（`git init`）と段階ごとのコミット運用開始
 
-### ステップ4：Google Play 公開準備（将来的）
-- [ ] **公開形態の決定**:
-  - 当時のアプリを「上書き更新」する場合：**当時の署名キー（Keystore `.jks`）と `applicationId = "jp.maruka.komachi"`** が必須。
+### ステップ4：Google Play 公開準備（技術準備完了／公開手続はユーザー実施）
+- [ ] **公開形態の決定**（詳細は [PLAY_RELEASE_CHECKLIST.md](PLAY_RELEASE_CHECKLIST.md) を参照）:
+  - 当時のアプリを「上書き更新」する場合：**当時の署名キー（Keystore `.jks`）と `applicationId = "jp.maruka.komachi"`**、`versionCode` 更新（例：`8` 以上）が必須。
   - 署名キーを紛失している、または別アプリとして出す場合：新しい `applicationId` と新しい署名キー（Play App Signing）で新規公開。
-- [ ] アプリアイコンの現代化（Adaptive Icon：`mipmap-anydpi-v26` + 前面/背面レイヤー、Play ストア用 512x512 アイコン）
-- [ ] 公開時点の Google Play 対象 API レベル要件（`targetSdk`）および 16KB ページサイズ・各種ポリシーの再確認
-- [ ] リリースビルド（`:app:bundleRelease` / AAB 形式）生成と R8 難読化設定（`optimization { enable = true }` 時の動作確認）
-- [ ] Play Console 登録作業（ストア掲載情報、プライバシーポリシー、データセーフティ申告など）
+- [x] アプリアイコンの現代化（Adaptive Icon：`mipmap-anydpi-v26` + 前面/背面レイヤー、Play ストア用 512x512 アイコン `docs/store/play_store_icon_512.png`）
+- [x] 公開時点の Google Play 対象 API レベル要件（`targetSdk = 37`）および 16KB ページサイズ（`.so` 0件＋16KB エミュレータ実動確認）・各種ポリシー（権限 0件）の再確認
+- [x] リリースビルド（`:app:bundleRelease` / AAB 形式）生成と R8 難読化設定（`optimization { enable = true }` 時の動作確認、`Serializable` 全 21 クラスの `serialVersionUID` 固定と履歴復元検証含む）
+- [ ] Play Console 登録作業（ストア掲載情報、プライバシーポリシー、データセーフティ申告など — ガイドは [PLAY_RELEASE_CHECKLIST.md](PLAY_RELEASE_CHECKLIST.md) を参照）
 
 ---
 
@@ -229,3 +229,23 @@
   - `Pixel_10` エミュレータ（API 37）E2E・視覚検証（`V1`〜`V6` 全項目パス）：`PlayerListActivity` / `LocationListActivity` / `ConfigActivity` / `HistoryListActivity`（フィルタ・詳細表示・戻る）および `ConditionActivity` の `PlayerListAdapter` ポップアップの正常表示・操作を確認し、Logcat 上 `FATAL EXCEPTION`・`AndroidRuntime`・`WindowLeaked` ゼロを確認。
 - **残課題 / メモ**:
   - ステップ3の全項目が完了。実機確認・Git コミット後、ステップ4（Google Play 公開準備：公開形態と署名キー確認、Adaptive Icon 作成、R8/AAB 検証）へ進む。
+
+---
+
+### 2026-12-13: ステップ4 - Google Play 公開技術準備（Adaptive Icon・R8/AAB・ポリシー/16KB 検証）
+- **目的**:
+  - `applicationId = "jp.maruka.komachi"` / `versionCode = 7` / `versionName = "1.33"` を維持したまま、Google Play 公開に耐える技術要件（Adaptive Icon、512×512 ストアアイコン、R8 最適化・リソース圧縮・AAB 生成、16KB ページサイズ・権限・マニフェスト監査、公開手順ガイド整備）を完了する。
+- **変更・追加ファイル**:
+  - `app/src/main/res/mipmap-anydpi-v26/{ic_launcher,ic_launcher_round}.xml`, `app/src/main/res/values/ic_launcher_background.xml`（`#F9F5E9`）, `app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/{ic_launcher_foreground,ic_launcher,ic_launcher_round}.png`, `docs/store/play_store_icon_512.png`, `app/src/main/AndroidManifest.xml`: 現行 `launcher_03.png` を忠実に高解像度化した Adaptive Icon 一式および Play ストア用 512×512 不透明 PNG を作成し、マニフェストの `android:icon` / `android:roundIcon` を `@mipmap/ic_launcher` / `@mipmap/ic_launcher_round` へ更新。
+  - `app/proguard-rules.pro`（新規）, `app/build.gradle.kts`: `optimization { enable = true }` と Keep ルールを設定し、ローカルの gitignore 済み `keystore.properties` が存在する場合のみ自動でリリース署名を適用する構成を追加。
+  - `app/src/main/res/values/styles.xml`: `:app:lintVitalRelease` で検出された `[AaptCrash]` エラー（スタイル内の `@+id/header` / `@+id/footer`）を `<item type="id" ... />` ＋ `@id/...` 形式へ修正。
+  - `app/src/main/java/jp/maruka/komachi/db/data/{EntryInfo,GameInfo,HistoryInfo,LocationInfo,PlayerInfo}.java`, `game/data/{MatchInfo,Apa9Info,BowlliardInfo,CaromInfo,JapanInfo,RotationInfo,SetMatchInfo,StraightInfo,TakeBallsInfo}.java`（14 ファイル・全 21 クラス/内部クラス）, `app/src/test/java/jp/maruka/komachi/game/data/SerializationCompatibilityTest.java`（新規）:
+    - R8 検証中に `optimization { enable = true }`（`-allowaccessmodification`）により `MatchInfo.getGameResultMessage()` 等が `protected` → `public` 化されて自動計算 `serialVersionUID` が変化し、デバッグ版保存済みデータの復元で `InvalidClassException` が起きる不具合を発見。未難読化ビルドと完全一致する `serialVersionUID` を全 21 クラスへ明示宣言し、`proguard-rules.pro` と互換性テストを追加して恒久解消した。
+  - `docs/PLAY_RELEASE_CHECKLIST.md`（新規）: 監査結果、公開形態（上書き更新 vs 新規公開）の判断手順、Keystore 作成・`keystore.properties` 設定・Data Safety / プライバシーポリシー・ストア素材チェックリストを整理。
+- **確認コマンド / テスト結果**:
+  - `.\gradlew.bat :app:testDebugUnitTest :app:bundleRelease :app:assembleRelease :app:assembleDebug --no-daemon`: `BUILD SUCCESSFUL in 1m 47s`（終了コード `0`）、単体テスト 7 クラス・**21 件**すべてパス、`lintVitalRelease` エラー 0 件。
+  - 成果物サイズ：`app-debug.apk`（`8,005,505` B）→ `app-release-unsigned.apk`（`3,543,867` B / 約 55.7% 削減）、`app-release.aab`（`4,082,492` B）。`jar tf` で `.so` **0 件**・Adaptive Icon 同梱・旧未使用ランチャー画像削除を確認、`dexdump` で全 21 個の `serialVersionUID` 保持を確認。
+  - マージ済みリリース `AndroidManifest.xml`: `targetSdkVersion="37"`, `minSdkVersion="24"`, `enableOnBackInvokedCallback="true"`, ユーザー向け権限 0 件を確認。
+  - `Pixel_10` 16KB ページサイズエミュレータ（`android-37.2` `google_apis_playstore_ps16k`）E2E 検証：旧デバッグ版で登録・保存したプレイヤー（`Alice`・`Bob`）および `1 Pocket`（`TakeBallsInfo`）中断データの上へ再署名済み R8 リリース APK を上書きインストールし、ランチャー／アプリ詳細の Adaptive Icon 表示、`Resume Game` による旧デバッグ版データのエラーなし復元、`HistoryListActivity`、`CaromActivity`（`ProgressCircle`）、`PlayerListActivity` / `LocationListActivity`、`ConfigActivity`（縦横画面回転での `ConfigFragment` 再生成）をすべて正常確認、Logcat 上のアプリ起因エラー・リーク 0 件を確認。
+- **残課題 / メモ**:
+  - 技術面の公開準備（ステップ4）はすべて完了。公開時の方針決定（既存上書き or 新規公開）、`.jks` 署名鍵の準備、Play Console 上のストア登録作業は `docs/PLAY_RELEASE_CHECKLIST.md` に沿ってユーザー側で実施する。

@@ -6,8 +6,9 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
-@SuppressWarnings("serial")
 public class RotationInfo extends MatchInfo {
+
+    private static final long serialVersionUID = -5142770263675206259L;
 
     public static final String DEFALT_POINT = "61";
     public static final String DEFALT_INNING_NUM = "20";
@@ -398,6 +399,7 @@ public class RotationInfo extends MatchInfo {
      * 1イニングのスコア
      */
     private class InningScore implements Serializable {
+        private static final long serialVersionUID = 6554668486189924102L;
         // ショット回数の最大値　999点を１イニングで取り切っても999 < 120 * 10 なので15*10を最大とする
         private static final int maxShotCount = 150;
         // NoScore

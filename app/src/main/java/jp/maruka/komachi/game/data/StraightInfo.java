@@ -2,8 +2,9 @@ package jp.maruka.komachi.game.data;
 
 import java.io.Serializable;
 
-@SuppressWarnings("serial")
 public class StraightInfo extends MatchInfo {
+
+    private static final long serialVersionUID = 6514734754158667974L;
 
     public static final String DEFALT_POINT = "80";
     public static final String DEFALT_INNING_NUM = "20";
@@ -424,6 +425,8 @@ public class StraightInfo extends MatchInfo {
      * 組み直しの際は、LOSTボールを加算する。<BR>
      */
     public class InningScore implements Serializable {
+
+        private static final long serialVersionUID = 7995776150683171684L;
 
         private int pocket;
         private boolean safety;

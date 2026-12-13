@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <item name="header" type="id" />
+    <item name="footer" type="id" />
+
     <style name="fixed_color">
         <item name="android:background">@android:color/transparent</item>
     </style>
@@ -16,14 +19,14 @@
     </style>
 
     <style name="header" parent="layout_theme">
-        <item name="android:id">@+id/header</item>
+        <item name="android:id">@id/header</item>
         <item name="android:layout_height">30dip</item>
         <item name="android:layout_alignParentTop">true</item>
         <item name="android:baselineAligned">false</item>
     </style>
 
     <style name="footer" parent="layout_theme">
-        <item name="android:id">@+id/footer</item>
+        <item name="android:id">@id/footer</item>
         <item name="android:layout_height">50dip</item>
         <item name="android:layout_alignParentBottom">true</item>
         <item name="android:baselineAligned">false</item>

@@ -2,8 +2,9 @@ package jp.maruka.komachi.db.data;
 
 import java.io.Serializable;
 
-@SuppressWarnings("serial")
 public abstract class EntryInfo implements Serializable {
+
+    private static final long serialVersionUID = -8891513914408952138L;
 
     public static final String TABLE_NAME = "dummy";
 

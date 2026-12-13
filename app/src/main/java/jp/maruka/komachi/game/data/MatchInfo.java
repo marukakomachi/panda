@@ -5,8 +5,9 @@ import java.io.Serializable;
 import jp.maruka.komachi.db.data.LocationInfo;
 import jp.maruka.komachi.db.data.PlayerInfo;
 
-@SuppressWarnings("serial")
 public abstract class MatchInfo implements Serializable {
+
+    private static final long serialVersionUID = -153413729289431470L;
 
     public static final String SCREEN_ON = "on";
     public static final String SCREEN_OFF = "off";

@@ -2,8 +2,9 @@ package jp.maruka.komachi.game.data;
 
 import java.io.Serializable;
 
-@SuppressWarnings("serial")
 public class TakeBallsInfo extends MatchInfo {
+
+    private static final long serialVersionUID = 3349989716005877905L;
 
     private static final String NOT_YET = "-";
     private static final String A_GOT = "A";
@@ -181,6 +182,8 @@ public class TakeBallsInfo extends MatchInfo {
     }
 
     private class Score implements Serializable {
+
+        private static final long serialVersionUID = 9187080186498695980L;
 
         private static final String noScore = "noScore";
         private static final String score_A = "score_A";

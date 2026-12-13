@@ -1,7 +1,8 @@
 package jp.maruka.komachi.db.data;
 
-@SuppressWarnings("serial")
 public class PlayerInfo extends EntryInfo {
+
+    private static final long serialVersionUID = -1965408941519810250L;
 
     public static final String TABLE_NAME = "player";
 

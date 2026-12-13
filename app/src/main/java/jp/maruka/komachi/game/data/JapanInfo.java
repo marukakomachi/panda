@@ -8,8 +8,9 @@ import jp.maruka.komachi.db.data.PlayerInfo;
 /**
  * 5-9情報は多人数を想定しているので、基本的にMatchInfoのメソッドは使わない
  */
-@SuppressWarnings("serial")
 public class JapanInfo extends MatchInfo {
+
+    private static final long serialVersionUID = -2121192713800865938L;
 
     /** 点玉種別(ballKind) */
     private static final String BALL_NONE = "none";
@@ -57,6 +58,7 @@ public class JapanInfo extends MatchInfo {
 
     /** 過去スコア管理用クラス */
     class JapanScore implements Serializable {
+        private static final long serialVersionUID = -8686459185557767287L;
         private int preTotalPoint = 0;
         private int single1 = 0;
         private int single2 = 0;
@@ -513,6 +515,8 @@ public class JapanInfo extends MatchInfo {
      * 全プレイヤー分を一元管理することでundoに対応する
      */
     class RackScore implements Serializable {
+
+        private static final long serialVersionUID = -8999603466958969718L;
 
         private int bonusCount = 0;
         private int pointIndex = 0;
