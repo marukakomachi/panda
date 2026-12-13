@@ -28,14 +28,14 @@
                     android:id="@+id/imgUser1"
                     style="@style/image"
                     android:layout_width="50dip"
-                    android:layout_height="fill_parent"
+                    android:layout_height="match_parent"
                     android:background="@drawable/bg_white"
                     android:contentDescription="@string/user_icon"
                     android:src="@drawable/face_man_normal" />
 
                 <LinearLayout
                     style="@style/linear_fill"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:orientation="vertical" >
 
@@ -48,25 +48,25 @@
                         android:singleLine="true" />
 
                     <FrameLayout
-                        android:layout_width="fill_parent"
+                        android:layout_width="match_parent"
                         android:layout_height="30dip" >
 
                         <TextView
                             style="@style/text_Frame_ScoreTotal"
-                            android:layout_height="fill_parent" />
+                            android:layout_height="match_parent" />
 
                         <ProgressBar
                             android:id="@+id/progress_A"
                             style="?android:attr/progressBarStyleHorizontal"
-                            android:layout_width="fill_parent"
-                            android:layout_height="fill_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
                             android:padding="1dip" />
 
                         <TextView
                             android:id="@+id/goalPoint_A"
                             style="@style/text_Frame_ScoreTotal"
-                            android:layout_width="fill_parent"
-                            android:layout_height="fill_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
                             android:background="@android:color/transparent"
                             android:textSize="20sp" />
                     </FrameLayout>
@@ -81,14 +81,14 @@
                     android:id="@+id/imgUser2"
                     style="@style/image"
                     android:layout_width="50dip"
-                    android:layout_height="fill_parent"
+                    android:layout_height="match_parent"
                     android:background="@drawable/bg_white"
                     android:contentDescription="@string/user_icon"
                     android:src="@drawable/face_panda_normal" />
 
                 <LinearLayout
                     style="@style/linear_fill"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:orientation="vertical" >
 
@@ -101,25 +101,25 @@
                         android:singleLine="true" />
 
                     <FrameLayout
-                        android:layout_width="fill_parent"
+                        android:layout_width="match_parent"
                         android:layout_height="30dip" >
 
                         <TextView
                             style="@style/text_Frame_ScoreTotal"
-                            android:layout_height="fill_parent" />
+                            android:layout_height="match_parent" />
 
                         <ProgressBar
                             android:id="@+id/progress_B"
                             style="?android:attr/progressBarStyleHorizontal"
-                            android:layout_width="fill_parent"
-                            android:layout_height="fill_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
                             android:padding="1dip" />
 
                         <TextView
                             android:id="@+id/goalPoint_B"
                             style="@style/text_Frame_ScoreTotal"
-                            android:layout_width="fill_parent"
-                            android:layout_height="fill_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
                             android:background="@android:color/transparent"
                             android:textSize="20sp" />
                     </FrameLayout>
@@ -129,7 +129,7 @@
 
         <HorizontalScrollView
             android:id="@+id/scoreList"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="140dip"
             android:scrollbars="none" />
     </LinearLayout>
@@ -163,7 +163,7 @@
     <LinearLayout
         android:id="@+id/preGameMenu"
         style="@style/linear_fill"
-        android:layout_height="fill_parent"
+        android:layout_height="match_parent"
         android:layout_above="@+id/footer"
         android:layout_below="@+id/scoreInfo"
         android:layout_centerInParent="true"
@@ -207,7 +207,7 @@
         android:id="@+id/score_helper"
         style="@style/linear_fill"
         android:layout_width="140dip"
-        android:layout_height="fill_parent"
+        android:layout_height="match_parent"
         android:layout_above="@+id/footer"
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/scoreInfo"
@@ -217,7 +217,7 @@
         <TextView
             android:id="@+id/scoreHistory"
             style="@style/text_SM"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:background="@drawable/bg_white"
             android:ellipsize="start"
             android:gravity="left"
@@ -228,7 +228,7 @@
 
         <LinearLayout
             style="@style/linear_wrap"
-            android:layout_height="fill_parent"
+            android:layout_height="match_parent"
             android:layout_gravity="center"
             android:baselineAligned="false"
             android:gravity="center|center_vertical"
@@ -250,7 +250,7 @@
 
     <LinearLayout
         style="@style/linear_fill"
-        android:layout_height="fill_parent"
+        android:layout_height="match_parent"
         android:layout_above="@+id/footer"
         android:layout_below="@+id/scoreInfo"
         android:layout_margin="10dip"

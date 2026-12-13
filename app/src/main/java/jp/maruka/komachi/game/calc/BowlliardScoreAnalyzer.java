@@ -1,6 +1,7 @@
 package jp.maruka.komachi.game.calc;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -85,7 +86,9 @@ public class BowlliardScoreAnalyzer {
                     shoot.add(shootPoint);
                     shootPoint = 0;
                 }
-                shoot.add(shootPoint);
+                if (shootPoint > 0) {
+                    shoot.add(shootPoint);
+                }
             }
         }
     }
@@ -131,7 +134,7 @@ public class BowlliardScoreAnalyzer {
         if (totalShootNum > 0) {
             BigDecimal totalShoot = new BigDecimal(totalShootNum);
             BigDecimal shootCount = new BigDecimal(calcShootCount());
-            rate = shootCount.divide(totalShoot, 3, BigDecimal.ROUND_HALF_UP);
+            rate = shootCount.divide(totalShoot, 3, RoundingMode.HALF_UP);
             rate = rate.multiply(new BigDecimal(100));
         } else {
             rate = new BigDecimal(0);

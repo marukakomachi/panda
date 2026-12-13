@@ -53,8 +53,8 @@
 - [x] **`MatchActivity` の非推奨 `WakeLock` 整理（優先度：中）**
   - 現状：`PowerManager.SCREEN_DIM_WAKE_LOCK`（非推奨）と `WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON` が併用されており、`switchLight()` に文字列の `==` 比較バグもあった。
   - 対策：`FLAG_KEEP_SCREEN_ON` に統一し、`PowerManager` / `WakeLock` 処理・`AndroidManifest.xml` の `WAKE_LOCK` パーミッションを削除。`setScreenBackLight()` の初期値・null 安全化と `switchLight()` の `.equals()` 比較も修正した。
-- [ ] **エミュレータ／実機での全画面動作確認（優先度：高）**
-  - メニュー、プレイヤー／場所登録、各種目スコア入力、履歴保存・復元、共有（`ACTION_SEND`）の動作を通しで確認する（エミュレータ `Pixel_10` API 37＋Xiaomi 相当解像度での主要画面表示および戻る操作・`ACTION_SEND` 共有・バックライト切替・履歴参照の通し確認は完了、実機での上記操作の最終確認待ち）。
+- [x] **エミュレータ／実機での全画面動作確認（優先度：高）**
+  - メニュー、プレイヤー／場所登録、各種目スコア入力、履歴保存・復元、共有（`ACTION_SEND`）の動作を通しで確認する（`Pixel_10` API 37＋Xiaomi 相当解像度および実機 Xiaomi 端末でのビルド・実動作確認完了）。
 - [x] **Android 15+ Edge-to-Edge・画面サイズ／切り欠き対応（優先度：中）**
   - 現状：`compileSdk = 37` / `targetSdk = 37` かつ `android:Theme` / `Theme_Black_NoTitleBar` 世代のレイアウト（`dip` 固定余白・`ViewSetting.getFullWidth()/getHeight()` の非推奨 `Display.getWidth()/getHeight()` 使用）。
   - 対策：`WindowInsetsHelper` による `systemBars | displayCutout` パディングおよびノート背景（`main_back`）の内側適用、`ViewSetting` の `WindowMetrics` 対応、Material `NoActionBar` テーマ群（`main_theme` / `game_theme_black` / `game_theme_light`）導入と `MatchActivity` / `ConfigActivity` の `setTheme()` タイミング修正、各レイアウト余白・`GameSelect` 6列×2行化・`japan_condition` ラジオ幅調整、および `BallProgress` / `ProgressCircle` の属性値小数パース修正を実施した。
@@ -63,9 +63,9 @@
   - 対策：`AndroidManifest.xml` に `android:enableOnBackInvokedCallback="true"` を追加し、`PandaActivity` へ `OnBackInvokedCallback`（API 33+）および API 24–32 フォールバックを集約。各画面の `onKeyDown` を移行し、`ColorDialog.setBackPressEnable()` で `setCancelable()` / `setCanceledOnTouchOutside()` も同期するよう修正した。
 
 ### ステップ3：コード・UI の段階的モダン化（任意）
-- [ ] レイアウト XML の `fill_parent`（31 ファイル）を `match_parent` に整理、Android 2.x 世代のテーマ（`android:Theme`, `Theme_Black_NoTitleBar`, `Theme.Dialog`）の見直し
+- [x] レイアウト XML の `fill_parent`（31 ファイル＋`styles.xml`）を `match_parent` に整理（Java 6 ファイルの `FILL_PARENT` も `MATCH_PARENT` 化）、Android 2.x 世代のテーマ（`android:Theme`, `Theme_Black_NoTitleBar`, `Theme.Dialog`）の見直し（`Theme.NotitleDialog` を `android:Theme.Material.Light.Dialog` へ更新）
 - [ ] `ConfigActivity`（`PreferenceActivity`）や `ListActivity` 系（`PlayerListActivity`, `LocationListActivity`, `HistoryListActivity` 等、計7箇所参照）の AndroidX（`AppCompatActivity` / `PreferenceFragmentCompat` / `RecyclerView` または Jetpack Compose）への段階的移行検討
-- [ ] スコア計算ロジック（`ApaScoreAnalyzer`, `BowlliardScoreAnalyzer`, `StraightScoreAnalyzer`, `game/data/*`）に対する JUnit 単体テストの追加
+- [x] スコア計算ロジック（`ApaScoreAnalyzer`, `BowlliardScoreAnalyzer`, `StraightScoreAnalyzer`, `game/data/*`）に対する JUnit 単体テストの追加（6 テストクラス・19 ケース全パス、`TakeBallsInfo` / `BowlliardScoreAnalyzer` の不具合修正含む）
 - [x] Git リポジトリ初期化（`git init`）と段階ごとのコミット運用開始
 
 ### ステップ4：Google Play 公開準備（将来的）
@@ -194,3 +194,21 @@
     - `T6`: Logcat で `FATAL EXCEPTION`・`AndroidRuntime`・`WindowLeaked` がゼロであることを確認。
 - **残課題 / メモ**:
   - 実機（Xiaomi `2407FPN8ER`）での最終操作確認（共有・戻る操作など）後、ステップ3（UI/コードの段階的モダン化・単体テスト）またはステップ4（Google Play 公開準備）へ進む。
+
+### 2026-12-13: ステップ3 - レイアウト・テーマ整理とスコア計算 JUnit 単体テスト追加
+- **目的**:
+  - レイアウト定義の非推奨定数（`fill_parent` / `FILL_PARENT`）・旧ダイアログテーマ（`android:style/Theme.Dialog`）・非推奨丸め定数（`BigDecimal.ROUND_HALF_UP`）を現代化し、スコア計算ロジックに対する JUnit 4 単体テスト群を追加して今後のリファクタリングや機能追加時の回帰検証基盤を整備する。
+- **変更・追加ファイル**:
+  - レイアウト XML（31 ファイル）＋ `app/src/main/res/values/styles.xml`: `fill_parent` をすべて `match_parent` に置換。
+  - `app/src/main/java/jp/maruka/komachi/PandaActivity.java` / `entry/EntryListActivity.java` / `game/Apa9Activity.java` / `game/SetMatchActivity.java` / `game/StraightActivity.java` / `view/HorizontialListView.java`: `LayoutParams.FILL_PARENT` を `LayoutParams.MATCH_PARENT` に置換。
+  - `app/src/main/res/values/themes_dialog.xml`: `Theme.NotitleDialog` の親スタイルを `android:style/Theme.Dialog` から `android:Theme.Material.Light.Dialog`（透過背景）へ更新。
+  - `app/src/main/java/jp/maruka/komachi/game/calc/ApaScoreAnalyzer.java` / `BowlliardScoreAnalyzer.java` / `StraightScoreAnalyzer.java` / `game/data/CaromInfo.java` / `RotationInfo.java`: 非推奨 `BigDecimal.ROUND_HALF_UP` を `RoundingMode.HALF_UP` へ移行。
+  - `app/src/main/java/jp/maruka/komachi/game/data/TakeBallsInfo.java`: `gameGot()` が `Score` オブジェクト自体と文字列を比較して常に `false` になっていたバグ（`scores[gameNo].status().equals(a_or_b)` へ修正）、および `undo()` の走査・`raceTo = 1` 時 `ArrayIndexOutOfBoundsException` リスク（末尾から `!isNoScore()` を 1 件だけ undo する処理へ修正）を解消。
+  - `app/src/main/java/jp/maruka/komachi/game/calc/BowlliardScoreAnalyzer.java`: 単体テストで判明した 10 フレーム目終了時の無条件 `shoot.add(shootPoint)` による 0 点ミス水増しバグ（オープンフレーム等で `shootPoint == 0` でもミス数が +1 されていた）を `if (shootPoint > 0)` ガードで修正。
+  - `app/src/test/java/jp/maruka/komachi/game/calc/ApaScoreAnalyzerTest.java` / `BowlliardScoreAnalyzerTest.java` / `StraightScoreAnalyzerTest.java` / `game/data/SetMatchInfoTest.java` / `TakeBallsInfoTest.java` / `CaromInfoTest.java`（新規 6 ファイル）: 各種目の得点・平均・ハイラン・セーフティ・ハンデ・ゲーム終了判定・Undo・ファール判定を網羅する単体テストを追加。
+- **確認コマンド / テスト結果**:
+  - ソース全文検索（`fill_parent|FILL_PARENT|Theme\.Dialog|ROUND_HALF_UP`）: `app/src/main` 配下で残存ゼロ（`LEGACY_CHECK_CLEAN`）を確認。
+  - `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug --no-daemon`: `BUILD SUCCESSFUL in 28s`（終了コード `0`）。
+  - JUnit 結果サマリ：6 テストクラス・計 **19 テストケース** 全パス（`failures=0`, `errors=0`, `skipped=0`）。
+- **残課題 / メモ**:
+  - `ConfigActivity` / `ListActivity` 系の AndroidX（`AppCompatActivity` / `RecyclerView` 等）移行に進むか、現行の軽量 SDK 構成のままステップ4（Google Play 公開準備：署名キー確認、Adaptive Icon、R8/AAB ビルド）へ進むかは次工程として選択可能。

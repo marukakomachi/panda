@@ -49,7 +49,7 @@ public class PandaActivity extends Activity {
     protected SoundEffect se_error;
 
     /** レイアウト用 */
-    protected final int FP = ViewGroup.LayoutParams.FILL_PARENT;
+    protected final int FP = ViewGroup.LayoutParams.MATCH_PARENT;
     protected final int WC = ViewGroup.LayoutParams.WRAP_CONTENT;
 
     private Object backInvokedCallback;

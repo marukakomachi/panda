@@ -145,7 +145,7 @@ public class StraightActivity extends MatchActivity implements OnLongClickListen
 
         scoreAll = new LinearLayout(this);
         scoreAll.setOrientation(LinearLayout.HORIZONTAL);
-        scoreAll.setLayoutParams(new LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.FILL_PARENT));
+        scoreAll.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         inningViews = new InningView[((StraightInfo) matchInfo).getMaxInning() + 1];
         for (int i = 0; i < ((StraightInfo) matchInfo).getMaxInning(); i++) {

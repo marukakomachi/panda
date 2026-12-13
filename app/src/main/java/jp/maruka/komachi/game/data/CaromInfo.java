@@ -1,6 +1,7 @@
 package jp.maruka.komachi.game.data;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 @SuppressWarnings("serial")
 public class CaromInfo extends MatchInfo {
@@ -152,7 +153,7 @@ public class CaromInfo extends MatchInfo {
         if (getInning(playerIndex) >= 0) {
             BigDecimal total = new BigDecimal(getTotalPoint(playerIndex));
             BigDecimal inning = new BigDecimal(getInning(playerIndex) + 1);
-            BigDecimal retVal = total.divide(inning, 3, BigDecimal.ROUND_HALF_UP);
+            BigDecimal retVal = total.divide(inning, 3, RoundingMode.HALF_UP);
             ret = String.valueOf(retVal);
         }
         return ret;

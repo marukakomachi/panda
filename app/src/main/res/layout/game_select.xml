@@ -6,7 +6,7 @@
 
     <GridView
         android:id="@+id/gameListGrid"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="175dip"
         android:layout_gravity="center_horizontal|top"
         android:layout_marginLeft="40dip"

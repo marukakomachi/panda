@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent" >
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" >
 
     <!-- contents -->
 
     <ListView
         android:id="@android:id/list"
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:layout_gravity="left|top"
         android:layout_marginBottom="50dip"
         android:layout_marginLeft="20dip"
@@ -48,7 +48,7 @@
             android:id="@+id/gameFilter"
             style="@style/linear_wrap"
             android:layout_width="0dip"
-            android:layout_height="fill_parent"
+            android:layout_height="match_parent"
             android:layout_gravity="left|top"
             android:layout_weight="1" >
 
@@ -80,7 +80,7 @@
                 android:id="@+id/gameFilterText"
                 style="@style/text_S"
                 android:layout_width="wrap_content"
-                android:layout_height="fill_parent"
+                android:layout_height="match_parent"
                 android:layout_gravity="left|top"
                 android:layout_marginLeft="10dip"
                 android:text="@string/nofilter"
@@ -92,7 +92,7 @@
             android:id="@+id/nameFilter"
             style="@style/linear_wrap"
             android:layout_width="0dip"
-            android:layout_height="fill_parent"
+            android:layout_height="match_parent"
             android:layout_gravity="left|top"
             android:layout_weight="1" >
 
@@ -124,7 +124,7 @@
                 android:id="@+id/nameFilterText"
                 style="@style/text_S"
                 android:layout_width="wrap_content"
-                android:layout_height="fill_parent"
+                android:layout_height="match_parent"
                 android:layout_gravity="left|top"
                 android:layout_marginLeft="10dip"
                 android:text="@string/nofilter"

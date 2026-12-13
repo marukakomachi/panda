@@ -7,7 +7,7 @@
     <FrameLayout
         android:id="@+id/playField"
         style="@style/linear_fill"
-        android:layout_height="fill_parent"
+        android:layout_height="match_parent"
         android:layout_above="@+id/footer"
         android:layout_alignParentTop="true" >
 

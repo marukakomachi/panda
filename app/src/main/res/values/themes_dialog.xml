@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.NotitleDialog" parent="android:style/Theme.Dialog">
+    <style name="Theme.NotitleDialog" parent="android:Theme.Material.Light.Dialog">
         <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
     </style>
 
 </resources>

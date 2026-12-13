@@ -193,7 +193,7 @@ public class Apa9Activity extends MatchActivity {
 
         scoreAll = new LinearLayout(this);
         scoreAll.setOrientation(LinearLayout.HORIZONTAL);
-        scoreAll.setLayoutParams(new LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.FILL_PARENT));
+        scoreAll.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         inningViews = new InningView[((Apa9Info) matchInfo).getMaxInning() + 1];
         for (int i = 0; i < ((Apa9Info) matchInfo).getMaxInning(); i++) {

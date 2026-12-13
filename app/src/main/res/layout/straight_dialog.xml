@@ -13,7 +13,7 @@
 
         <LinearLayout
             style="@style/linear_fill"
-            android:layout_width="fill_parent" >
+            android:layout_width="match_parent" >
 
             <TextView
                 style="@style/text_S"
@@ -47,7 +47,7 @@
 
         <LinearLayout
             style="@style/linear_fill"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:baselineAligned="false" >
 
             <LinearLayout
@@ -59,35 +59,35 @@
                 <TextView
                     android:id="@+id/inning"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_gray"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/totalPoint"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_gray"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/safetyCount"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_gray"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/average"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_gray"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/highRun"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_gray"
                     android:textColor="@color/Black" />
             </LinearLayout>
@@ -102,35 +102,35 @@
                 <TextView
                     android:id="@+id/inningA"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/totalPointA"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/safetyCountA"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/averageA"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/highRunA"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
             </LinearLayout>
@@ -145,35 +145,35 @@
                 <TextView
                     android:id="@+id/inningB"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/totalPointB"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/safetyCountB"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/averageB"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
 
                 <TextView
                     android:id="@+id/highRunB"
                     style="@style/text_S"
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:background="@drawable/bg_white"
                     android:textColor="@color/Black" />
             </LinearLayout>

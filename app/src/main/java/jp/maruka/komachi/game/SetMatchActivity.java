@@ -235,7 +235,7 @@ public class SetMatchActivity extends MatchActivity implements OnTouchListener {
 
         LinearLayout retView = new LinearLayout(this);
         retView.setOrientation(LinearLayout.HORIZONTAL);
-        retView.setLayoutParams(new LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.FILL_PARENT));
+        retView.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         // ヘッダ部分
         LinearLayout scoreHead = (LinearLayout) this.getLayoutInflater().inflate(R.layout.setmatch_score_head, null);
@@ -250,7 +250,7 @@ public class SetMatchActivity extends MatchActivity implements OnTouchListener {
         // スコア部分
         LinearLayout scoreAll = new LinearLayout(this);
         scoreAll.setOrientation(LinearLayout.HORIZONTAL);
-        scoreAll.setLayoutParams(new LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.FILL_PARENT));
+        scoreAll.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         for (int i = 0; i < (((SetMatchInfo) matchInfo).getRaceTo() * 2 - 1 - matchInfo.getPlayerInfo_A().getPlusWin() - matchInfo.getPlayerInfo_B().getPlusWin()); i++) {
 

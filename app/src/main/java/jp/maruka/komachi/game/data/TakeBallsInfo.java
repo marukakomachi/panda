@@ -126,7 +126,7 @@ public class TakeBallsInfo extends MatchInfo {
     }
 
     private boolean gameGot(int gameNo, String a_or_b) {
-        return scores[gameNo].equals(a_or_b);
+        return scores[gameNo].status().equals(a_or_b);
     }
 
     @Override
@@ -152,11 +152,10 @@ public class TakeBallsInfo extends MatchInfo {
 
     @Override
     public void undo() {
-        for (int i = 0; i < scores.length; i++) {
-            if (scores[i].isNoScore()) {
-                if (i > 0) {
-                    scores[i - 1].undo();
-                }
+        for (int i = scores.length - 1; i >= 0; i--) {
+            if (!scores[i].isNoScore()) {
+                scores[i].undo();
+                break;
             }
         }
     }

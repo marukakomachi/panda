@@ -1,6 +1,7 @@
 package jp.maruka.komachi.game.calc;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 import jp.maruka.komachi.game.data.Apa9Info;
 import jp.maruka.komachi.game.data.Apa9Info.InningScore;
@@ -86,14 +87,14 @@ public class ApaScoreAnalyzer {
     public String getAverageA() {
         BigDecimal total = new BigDecimal(info.getTotalPoint_A());
         BigDecimal inning = new BigDecimal(getInningA() + 1);
-        BigDecimal ret = total.divide(inning, 2, BigDecimal.ROUND_HALF_UP);
+        BigDecimal ret = total.divide(inning, 2, RoundingMode.HALF_UP);
         return String.valueOf(ret);
     }
 
     public String getAverageB() {
         BigDecimal total = new BigDecimal(info.getTotalPoint_B());
         BigDecimal inning = new BigDecimal(getInningB() + 1);
-        BigDecimal ret = total.divide(inning, 2, BigDecimal.ROUND_HALF_UP);
+        BigDecimal ret = total.divide(inning, 2, RoundingMode.HALF_UP);
         return String.valueOf(ret);
     }
 

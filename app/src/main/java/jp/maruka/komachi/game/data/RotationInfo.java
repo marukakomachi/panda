@@ -2,6 +2,7 @@ package jp.maruka.komachi.game.data;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -342,14 +343,14 @@ public class RotationInfo extends MatchInfo {
     private String getAverageA() {
         BigDecimal total = new BigDecimal(getTotalPoint_A());
         BigDecimal inning = new BigDecimal(getInningA() + 1);
-        BigDecimal ret = total.divide(inning, 2, BigDecimal.ROUND_HALF_UP);
+        BigDecimal ret = total.divide(inning, 2, RoundingMode.HALF_UP);
         return String.valueOf(ret);
     }
 
     private String getAverageB() {
         BigDecimal total = new BigDecimal(getTotalPoint_B());
         BigDecimal inning = new BigDecimal(getInningB() + 1);
-        BigDecimal ret = total.divide(inning, 2, BigDecimal.ROUND_HALF_UP);
+        BigDecimal ret = total.divide(inning, 2, RoundingMode.HALF_UP);
         return String.valueOf(ret);
     }
 

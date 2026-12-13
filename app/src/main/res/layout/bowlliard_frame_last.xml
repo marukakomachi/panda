@@ -7,7 +7,7 @@
     <TextView
         android:id="@+id/scoreHead"
         style="@style/text_Frame_Num"
-        android:layout_width="fill_parent" />
+        android:layout_width="match_parent" />
 
     <LinearLayout style="@style/linear_fill" >
 
@@ -27,6 +27,6 @@
     <TextView
         android:id="@+id/score"
         style="@style/text_Frame_Score"
-        android:layout_width="fill_parent" />
+        android:layout_width="match_parent" />
 
 </LinearLayout>
