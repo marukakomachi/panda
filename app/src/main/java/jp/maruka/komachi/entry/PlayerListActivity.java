@@ -1,16 +1,18 @@
 package jp.maruka.komachi.entry;
 
+import java.util.List;
+
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import jp.maruka.komachi.R;
 import jp.maruka.komachi.db.access.EntryInfoDao;
 import jp.maruka.komachi.db.access.PlayerInfoDao;
 import jp.maruka.komachi.db.data.EntryInfo;
 import jp.maruka.komachi.db.data.FaceIcon;
 import jp.maruka.komachi.db.data.PlayerInfo;
-import android.view.View;
-import android.view.View.OnClickListener;
-import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 
 public class PlayerListActivity extends EntryListActivity {
 
@@ -29,8 +31,10 @@ public class PlayerListActivity extends EntryListActivity {
     }
 
     @Override
-    public EntryListAdapter getListAdapter() {
-        return new PlayerListAdapter(getApplicationContext(), entryList);
+    protected EntryRecyclerAdapter<?> createRecyclerAdapter(
+            List<EntryInfo> items,
+            EntryRecyclerAdapter.OnEntryLongClickListener longClickListener) {
+        return new PlayerRecyclerAdapter(items, longClickListener);
     }
 
     @Override

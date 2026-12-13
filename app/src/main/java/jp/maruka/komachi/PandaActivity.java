@@ -15,8 +15,8 @@ import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
-import android.preference.PreferenceManager;
 import android.view.ViewGroup;
+import androidx.preference.PreferenceManager;
 
 public class PandaActivity extends Activity {
 

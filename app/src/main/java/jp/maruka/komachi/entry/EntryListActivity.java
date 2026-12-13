@@ -2,6 +2,22 @@ package jp.maruka.komachi.entry;
 
 import java.util.List;
 
+import android.app.AlertDialog;
+import android.content.SharedPreferences;
+import android.media.AudioManager;
+import android.os.Bundle;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.PreferenceManager;
+import androidx.recyclerview.widget.DividerItemDecoration;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import jp.maruka.komachi.R;
 import jp.maruka.komachi.db.access.EntryInfoDao;
 import jp.maruka.komachi.db.access.GameInfoDao;
@@ -10,41 +26,24 @@ import jp.maruka.komachi.sound.SoundEffect;
 import jp.maruka.komachi.sound.SoundEffectManager;
 import jp.maruka.komachi.view.ColorDialog;
 import jp.maruka.komachi.view.util.WindowInsetsHelper;
-import android.app.AlertDialog;
-import android.app.ListActivity;
-import android.content.SharedPreferences;
-import android.media.AudioManager;
-import android.os.Bundle;
-import android.preference.PreferenceManager;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.View.OnClickListener;
-import android.view.Window;
-import android.widget.AdapterView;
-import android.widget.AdapterView.OnItemLongClickListener;
-import android.widget.ArrayAdapter;
-import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.ListView;
-import android.widget.TextView;
-import android.widget.Toast;
 
-public abstract class EntryListActivity extends ListActivity implements OnItemLongClickListener, OnClickListener {
+public abstract class EntryListActivity extends AppCompatActivity implements OnClickListener {
 
-    static EntryInfoDao infoDao;
-    static GameInfoDao gameDao;
-    static String themeColor;
-    static SharedPreferences sharedPreferences;
+    protected EntryInfoDao infoDao;
+    protected GameInfoDao gameDao;
+    protected String themeColor;
+    protected SharedPreferences sharedPreferences;
 
     /** 各ボタン */
     protected LinearLayout btnAdd;
     protected TextView btnMod;
     protected TextView btnDel;
 
-    /** プレイヤーリスト用 */
-    static ArrayAdapter<EntryInfo> entryListAdapter;
-    static ListView entryListView;
-    static List<EntryInfo> entryList;
+    /** 一覧用 */
+    protected EntryRecyclerAdapter<?> entryListAdapter;
+    protected RecyclerView entryRecyclerView;
+    protected TextView emptyView;
+    protected List<EntryInfo> entryList;
 
     /** ダイアログ */
     protected ColorDialog entryModDelDialog;
@@ -67,7 +66,7 @@ public abstract class EntryListActivity extends ListActivity implements OnItemLo
     EntryInfo selectedEntry;
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
 
         // ボリュームボタン制御
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
@@ -96,14 +95,19 @@ public abstract class EntryListActivity extends ListActivity implements OnItemLo
 
         super.onCreate(savedInstanceState);
 
-        // タイトルは出さない
-        requestWindowFeature(Window.FEATURE_NO_TITLE);
-
         infoDao = getEntryInfoDao();
         gameDao = GameInfoDao.getInstance(getResources());
 
         // レイアウト読み込み
         setContentView(getContentLayoutId());
+        WindowInsetsHelper.applyWindowInsets(this, true, false);
+
+        entryRecyclerView = findViewById(R.id.entryRecyclerView);
+        emptyView = findViewById(R.id.emptyView);
+        if (entryRecyclerView != null) {
+            entryRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+            entryRecyclerView.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
+        }
 
         // イメージボタン編集
         prepareButtons();
@@ -114,12 +118,6 @@ public abstract class EntryListActivity extends ListActivity implements OnItemLo
         se_click01 = soundManager.get(SoundEffectManager.Sound.CLICK01);
         se_click02 = soundManager.get(SoundEffectManager.Sound.CLICK02);
         se_error = soundManager.get(SoundEffectManager.Sound.ERROR);
-    }
-
-    @Override
-    public void onContentChanged() {
-        super.onContentChanged();
-        WindowInsetsHelper.applyWindowInsets(this, true, false);
     }
 
     EntryInfoDao getEntryInfoDao() {
@@ -135,7 +133,7 @@ public abstract class EntryListActivity extends ListActivity implements OnItemLo
      */
     void prepareButtons() {
 
-        btnAdd = (LinearLayout) findViewById(R.id.add);
+        btnAdd = findViewById(R.id.add);
         if (btnAdd != null) {
             btnAdd.setOnClickListener(this);
         }
@@ -152,6 +150,20 @@ public abstract class EntryListActivity extends ListActivity implements OnItemLo
         prepareMainList();
     }
 
+    @Override
+    protected void onDestroy() {
+        if (entryModDelDialog != null && entryModDelDialog.isShowing()) {
+            entryModDelDialog.dismiss();
+        }
+        if (modDialog != null && modDialog.isShowing()) {
+            modDialog.dismiss();
+        }
+        if (delDialog != null && delDialog.isShowing()) {
+            delDialog.dismiss();
+        }
+        super.onDestroy();
+    }
+
     /**
      * 一覧の設定
      */
@@ -161,26 +173,32 @@ public abstract class EntryListActivity extends ListActivity implements OnItemLo
     }
 
     protected void registerMainList() {
-        entryListView = (ListView) findViewById(android.R.id.list);
-        entryListAdapter = getListAdapter();
-        entryListView.setAdapter(entryListAdapter);
-        entryListView.setOnItemLongClickListener(this);
+        boolean isEmpty = entryList == null || entryList.isEmpty();
+        if (emptyView != null) {
+            emptyView.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+        }
+        if (entryRecyclerView != null) {
+            entryRecyclerView.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
+            entryListAdapter = createRecyclerAdapter(entryList, this::onEntryLongClick);
+            entryRecyclerView.setAdapter(entryListAdapter);
+        }
     }
 
     protected List<EntryInfo> getEntryList() {
         return infoDao.list();
     }
 
-    public EntryListAdapter getListAdapter() {
-        return new EntryListAdapter(getApplicationContext(), entryList);
-    }
+    protected abstract EntryRecyclerAdapter<?> createRecyclerAdapter(
+            List<EntryInfo> items,
+            EntryRecyclerAdapter.OnEntryLongClickListener longClickListener);
 
-    @Override
-    public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-        // 選択対象の情報を取得
-        selectedEntry = entryList.get(position);
+    protected void onEntryLongClick(EntryInfo entry) {
+        selectedEntry = entry;
         selectedId = selectedEntry.getId();
 
+        if (entryModDelDialog != null && entryModDelDialog.isShowing()) {
+            entryModDelDialog.dismiss();
+        }
         // ダイアログ生成
         entryModDelDialog = new ColorDialog(EntryListActivity.this, themeColor);
         // タイトル
@@ -188,21 +206,19 @@ public abstract class EntryListActivity extends ListActivity implements OnItemLo
         // メニュー
         LinearLayout content = (LinearLayout) this.getLayoutInflater().inflate(R.layout.mod_del_dialog, null);
 
-        btnMod = (TextView) content.findViewById(R.id.mod);
+        btnMod = content.findViewById(R.id.mod);
         btnMod.setOnClickListener(this);
-        btnDel = (TextView) content.findViewById(R.id.del);
+        btnDel = content.findViewById(R.id.del);
         btnDel.setOnClickListener(this);
 
         entryModDelDialog.setContent(content);
         entryModDelDialog.show();
-
-        return false;
     }
 
     /**
      * クリックリスナ
-     *
      */
+    @Override
     public void onClick(View v) {
 
         se_click01.start();
@@ -251,7 +267,7 @@ public abstract class EntryListActivity extends ListActivity implements OnItemLo
     LinearLayout createModDialogContents() {
         LinearLayout ret = (LinearLayout) this.getLayoutInflater().inflate(R.layout.entrylist_dialog, null);
         // 名前
-        nameText = (EditText) ret.findViewById(R.id.name);
+        nameText = ret.findViewById(R.id.name);
         if (selectedId >= 0) {
             EntryInfo info = infoDao.load(selectedId);
             nameText.setText(info.getName());

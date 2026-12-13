@@ -5,8 +5,8 @@
 
     <!-- contents -->
 
-    <ListView
-        android:id="@android:id/list"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/entryRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="left|top"
@@ -14,13 +14,10 @@
         android:layout_marginLeft="20dip"
         android:layout_marginRight="100dip"
         android:layout_marginTop="68dip"
-        android:cacheColorHint="#00000000"
-        android:padding="10dip"
-        android:scrollingCache="false"
-        android:smoothScrollbar="false" />
+        android:padding="10dip" />
 
     <TextView
-        android:id="@android:id/empty"
+        android:id="@+id/emptyView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="left|top"

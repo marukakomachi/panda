@@ -18,13 +18,13 @@ import jp.maruka.komachi.view.util.StringUtil;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.preference.PreferenceManager;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.preference.PreferenceManager;
 
 public abstract class MatchActivity extends PandaActivity implements OnClickListener {
 

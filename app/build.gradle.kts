@@ -34,5 +34,8 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 dependencies {
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.preference)
+    implementation(libs.androidx.recyclerview)
     testImplementation(libs.junit)
 }

@@ -1,5 +1,7 @@
 package jp.maruka.komachi.entry;
 
+import java.util.List;
+
 import jp.maruka.komachi.R;
 import jp.maruka.komachi.db.access.EntryInfoDao;
 import jp.maruka.komachi.db.access.LocationInfoDao;
@@ -19,8 +21,10 @@ public class LocationListActivity extends EntryListActivity {
     }
 
     @Override
-    public EntryListAdapter getListAdapter() {
-        return new LocationListAdapter(getApplicationContext(), entryList);
+    protected EntryRecyclerAdapter<?> createRecyclerAdapter(
+            List<EntryInfo> items,
+            EntryRecyclerAdapter.OnEntryLongClickListener longClickListener) {
+        return new LocationRecyclerAdapter(items, longClickListener);
     }
 
     /**

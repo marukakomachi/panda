@@ -5,21 +5,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import jp.maruka.komachi.R;
-import jp.maruka.komachi.db.SqlHelper;
-import jp.maruka.komachi.db.access.EntryInfoDao;
-import jp.maruka.komachi.db.access.GameInfoDao;
-import jp.maruka.komachi.db.access.HistoryInfoDao;
-import jp.maruka.komachi.db.access.LocationInfoDao;
-import jp.maruka.komachi.db.access.PlayerInfoDao;
-import jp.maruka.komachi.db.data.EntryInfo;
-import jp.maruka.komachi.db.data.GameInfo;
-import jp.maruka.komachi.db.data.HistoryInfo;
-import jp.maruka.komachi.db.data.PlayerInfo;
-import jp.maruka.komachi.game.data.JapanInfo;
-import jp.maruka.komachi.game.data.MatchInfo;
-import jp.maruka.komachi.view.ColorDialog;
-import jp.maruka.komachi.view.util.ViewSetting;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -40,6 +25,23 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+import jp.maruka.komachi.R;
+import jp.maruka.komachi.db.SqlHelper;
+import jp.maruka.komachi.db.access.EntryInfoDao;
+import jp.maruka.komachi.db.access.GameInfoDao;
+import jp.maruka.komachi.db.access.HistoryInfoDao;
+import jp.maruka.komachi.db.access.LocationInfoDao;
+import jp.maruka.komachi.db.access.PlayerInfoDao;
+import jp.maruka.komachi.db.data.EntryInfo;
+import jp.maruka.komachi.db.data.GameInfo;
+import jp.maruka.komachi.db.data.HistoryInfo;
+import jp.maruka.komachi.db.data.PlayerInfo;
+import jp.maruka.komachi.game.data.JapanInfo;
+import jp.maruka.komachi.game.data.MatchInfo;
+import jp.maruka.komachi.view.ColorDialog;
+import jp.maruka.komachi.view.util.ViewSetting;
 
 public class HistoryListActivity extends EntryListActivity implements OnItemClickListener {
 
@@ -72,7 +74,7 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
     private List<Long> playerIdListOnTable;
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
 
         // フィルターのリスト用Daoの準備
         gameDao = GameInfoDao.getInstance(getResources());
@@ -92,15 +94,23 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
     @Override
     void prepareButtons() {
 
-        btnNameFilter = (LinearLayout) findViewById(R.id.nameFilter);
+        btnNameFilter = findViewById(R.id.nameFilter);
         btnNameFilter.setOnClickListener(this);
-        textNameFilter = (TextView) findViewById(R.id.nameFilterText);
+        textNameFilter = findViewById(R.id.nameFilterText);
         playerIdFilter = -1L;
 
-        btnGameFilter = (LinearLayout) findViewById(R.id.gameFilter);
+        btnGameFilter = findViewById(R.id.gameFilter);
         btnGameFilter.setOnClickListener(this);
-        textGameFilter = (TextView) findViewById(R.id.gameFilterText);
+        textGameFilter = findViewById(R.id.gameFilterText);
         gameNameFilter = getString(R.string.nofilter);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (filterDialog != null && filterDialog.isShowing()) {
+            filterDialog.dismiss();
+        }
+        super.onDestroy();
     }
 
     @Override
@@ -212,8 +222,10 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
     }
 
     @Override
-    public EntryListAdapter getListAdapter() {
-        return new HistoryListAdapter(getApplicationContext(), entryList);
+    protected EntryRecyclerAdapter<?> createRecyclerAdapter(
+            List<EntryInfo> items,
+            EntryRecyclerAdapter.OnEntryLongClickListener longClickListener) {
+        return new HistoryRecyclerAdapter(this, items, longClickListener);
     }
 
     @Override
@@ -223,13 +235,9 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
     }
 
     @Override
-    public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-
-        super.onItemLongClick(parent, view, position, id);
-
+    protected void onEntryLongClick(EntryInfo entry) {
+        super.onEntryLongClick(entry);
         btnMod.setText(getString(R.string.alert_item_detail));
-
-        return false;
     }
 
     @Override
@@ -397,71 +405,57 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
     }
 
     /**
-     * ビュー用のフォルダ
-     *
+     * 履歴リスト用 RecyclerView アダプタ
      */
-    static class ViewHolder {
-        TextView id;
-        ImageView gameIcon;
-        TextView textKind;
-        TextView textEndTime;
-        TextView textLocation;
-        LinearLayout resultField;
-    }
+    public class HistoryRecyclerAdapter extends EntryRecyclerAdapter<HistoryRecyclerAdapter.HistoryViewHolder> {
 
-    /**
-     * 履歴リスト用アダプタ
-     */
-    public class HistoryListAdapter extends EntryListAdapter {
-        GameInfoDao gidao;
-        PlayerInfoDao pidao;
-        LocationInfoDao lidao;
+        private final Context context;
+        private final GameInfoDao gidao;
+        private final PlayerInfoDao pidao;
+        private final LocationInfoDao lidao;
 
-        /**
-         * コンストラクタ
-         *
-         * @param context
-         * @param objects
-         */
-        public HistoryListAdapter(Context context, List<EntryInfo> objects) {
-            super(context, objects);
-            mInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-            gidao = GameInfoDao.getInstance(context.getResources());
-            pidao = new PlayerInfoDao(context);
-            lidao = new LocationInfoDao(context);
-        }
+        class HistoryViewHolder extends RecyclerView.ViewHolder {
+            final TextView id;
+            final ImageView gameIcon;
+            final TextView textKind;
+            final TextView textEndTime;
+            final TextView textLocation;
+            final LinearLayout resultField;
 
-        /**
-         * ビューのカスタマイズ
-         */
-        public View getView(final int position, View convertView, ViewGroup parent) {
-
-            ViewHolder holder;
-            final EntryInfo item = this.getItem(position);
-
-            if (convertView == null) {
-
-                convertView = mInflater.inflate(R.layout.historylist_row_multi, null);
-
-                holder = new ViewHolder();
-                holder.id = (TextView) convertView.findViewById(R.id.hiddenId);
-                holder.gameIcon = (ImageView) convertView.findViewById(R.id.gameIcon);
-                holder.textKind = (TextView) convertView.findViewById(R.id.kindText);
-                holder.textEndTime = (TextView) convertView.findViewById(R.id.endText);
-                holder.textLocation = (TextView) convertView.findViewById(R.id.locationText);
-                holder.resultField = (LinearLayout) convertView.findViewById(R.id.resultField);
-
-                convertView.setTag(holder);
-            } else {
-                holder = (ViewHolder) convertView.getTag();
+            HistoryViewHolder(View itemView) {
+                super(itemView);
+                id = itemView.findViewById(R.id.hiddenId);
+                gameIcon = itemView.findViewById(R.id.gameIcon);
+                textKind = itemView.findViewById(R.id.kindText);
+                textEndTime = itemView.findViewById(R.id.endText);
+                textLocation = itemView.findViewById(R.id.locationText);
+                resultField = itemView.findViewById(R.id.resultField);
             }
-
-            getInfo(holder, item);
-
-            return convertView;
         }
 
-        private void getInfo(ViewHolder holder, EntryInfo item) {
+        public HistoryRecyclerAdapter(
+                Context context,
+                List<EntryInfo> objects,
+                OnEntryLongClickListener longClickListener) {
+            super(objects, longClickListener);
+            this.context = context.getApplicationContext();
+            gidao = GameInfoDao.getInstance(this.context.getResources());
+            pidao = new PlayerInfoDao(this.context);
+            lidao = new LocationInfoDao(this.context);
+        }
+
+        @NonNull
+        @Override
+        public HistoryViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.historylist_row_multi, parent, false);
+            return new HistoryViewHolder(view);
+        }
+
+        @Override
+        protected void bindItem(HistoryViewHolder holder, EntryInfo item) {
+            if (item == null) {
+                return;
+            }
             // ID
             holder.id.setText(Long.toString(item.getId()));
             // アイコン
@@ -488,19 +482,19 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
 
                 LinearLayout[] scoreLines = new LinearLayout[2];
                 for (int i = 0; i < scoreLines.length; i++) {
-                    scoreLines[i] = new LinearLayout(getContext());
+                    scoreLines[i] = new LinearLayout(context);
                     scoreLines[i].setOrientation(LinearLayout.HORIZONTAL);
                     scoreLines[i].setLayoutParams(new LayoutParams(FP, dataHeight * 2));
                 }
 
                 for (int i = 0; i < PLAYER_MAX; i++) {
 
-                    LinearLayout personScore = new LinearLayout(getContext());
+                    LinearLayout personScore = new LinearLayout(context);
                     personScore.setOrientation(LinearLayout.VERTICAL);
                     personScore.setLayoutParams(new LinearLayout.LayoutParams(0, FP, 1));
 
                     if (i < japanInfo.getPlayerCount()) {
-                        TextView name = new TextView(getContext());
+                        TextView name = new TextView(context);
                         name.setText(pidao.load(japanInfo.getPlayerInfo(i).getId()).getName());
                         name.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
                         name.setTextColor(Color.BLACK);
@@ -512,7 +506,7 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
                         lp.setMargins(0, 0, dataMargin, 0);
                         name.setLayoutParams(lp);
 
-                        TextView score = new TextView(getContext());
+                        TextView score = new TextView(context);
                         score.setText(japanInfo.getTotalScoreString(i, japanInfo.getRackIndex()));
                         score.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
                         score.setTextColor(Color.BLACK);
@@ -537,7 +531,7 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
             } else {
                 // 5-9以外
 
-                LinearLayout scoreLine = new LinearLayout(getContext());
+                LinearLayout scoreLine = new LinearLayout(context);
                 scoreLine.setOrientation(LinearLayout.HORIZONTAL);
                 scoreLine.setLayoutParams(new LayoutParams(FP, dataHeight));
 
@@ -546,7 +540,7 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
 
                 for (int i = 0; i < 2; i++) {
 
-                    names[i] = new TextView(getContext());
+                    names[i] = new TextView(context);
                     names[i].setText(pidao.load(i == INDEX_A ? ((HistoryInfo) item).getPlayerId_A() : ((HistoryInfo) item).getPlayerId_B()).getName());
                     names[i].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
                     names[i].setTextColor(Color.BLACK);
@@ -558,7 +552,7 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
                     lp.setMargins(0, 0, 0, 0);
                     names[i].setLayoutParams(lp);
 
-                    scores[i] = new TextView(getContext());
+                    scores[i] = new TextView(context);
                     scores[i].setText(i == INDEX_A ? String.valueOf(((HistoryInfo) item).getPoint_A()) : String.valueOf(((HistoryInfo) item).getPoint_B()));
                     scores[i].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
                     scores[i].setTextColor(
@@ -569,8 +563,8 @@ public class HistoryListActivity extends EntryListActivity implements OnItemClic
                     scores[i].setLayoutParams(new LinearLayout.LayoutParams(0, FP, 2));
                 }
 
-                TextView hyphen = new TextView(getContext());
-                hyphen.setText(getContext().getString(R.string.minus));
+                TextView hyphen = new TextView(context);
+                hyphen.setText(context.getString(R.string.minus));
                 hyphen.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
                 hyphen.setGravity(Gravity.CENTER | Gravity.CENTER_VERTICAL);
                 hyphen.setTextColor(Color.BLACK);

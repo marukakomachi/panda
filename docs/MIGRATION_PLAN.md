@@ -64,7 +64,7 @@
 
 ### ステップ3：コード・UI の段階的モダン化（任意）
 - [x] レイアウト XML の `fill_parent`（31 ファイル＋`styles.xml`）を `match_parent` に整理（Java 6 ファイルの `FILL_PARENT` も `MATCH_PARENT` 化）、Android 2.x 世代のテーマ（`android:Theme`, `Theme_Black_NoTitleBar`, `Theme.Dialog`）の見直し（`Theme.NotitleDialog` を `android:Theme.Material.Light.Dialog` へ更新）
-- [ ] `ConfigActivity`（`PreferenceActivity`）や `ListActivity` 系（`PlayerListActivity`, `LocationListActivity`, `HistoryListActivity` 等、計7箇所参照）の AndroidX（`AppCompatActivity` / `PreferenceFragmentCompat` / `RecyclerView` または Jetpack Compose）への段階的移行検討
+- [x] `ConfigActivity`（`PreferenceActivity`）や `ListActivity` 系（`PlayerListActivity`, `LocationListActivity`, `HistoryListActivity` 等、計7箇所参照）の AndroidX（`AppCompatActivity` / `PreferenceFragmentCompat` / `RecyclerView` または Jetpack Compose）への段階的移行検討（`ConfigActivity` → `AppCompatActivity`＋`PreferenceFragmentCompat`、`EntryListActivity` 系 → `AppCompatActivity`＋`RecyclerView`、`PreferenceManager` → `androidx.preference.PreferenceManager` へ移行完了）
 - [x] スコア計算ロジック（`ApaScoreAnalyzer`, `BowlliardScoreAnalyzer`, `StraightScoreAnalyzer`, `game/data/*`）に対する JUnit 単体テストの追加（6 テストクラス・19 ケース全パス、`TakeBallsInfo` / `BowlliardScoreAnalyzer` の不具合修正含む）
 - [x] Git リポジトリ初期化（`git init`）と段階ごとのコミット運用開始
 
@@ -212,3 +212,20 @@
   - JUnit 結果サマリ：6 テストクラス・計 **19 テストケース** 全パス（`failures=0`, `errors=0`, `skipped=0`）。
 - **残課題 / メモ**:
   - `ConfigActivity` / `ListActivity` 系の AndroidX（`AppCompatActivity` / `RecyclerView` 等）移行に進むか、現行の軽量 SDK 構成のままステップ4（Google Play 公開準備：署名キー確認、Adaptive Icon、R8/AAB ビルド）へ進むかは次工程として選択可能。
+
+### 2026-12-13: ステップ3 - ConfigActivity / ListActivity 系の AndroidX（AppCompat / PreferenceFragmentCompat / RecyclerView）移行
+- **目的**:
+  - 非推奨の `PreferenceActivity`・`ListActivity`・`android.preference.PreferenceManager` を AndroidX 標準コンポーネント（`AppCompatActivity`・`PreferenceFragmentCompat`・`RecyclerView`）へ移行し、将来の Android バージョンや保守性を確保する。あわせて `EntryListActivity` に残っていた `static` フィールドによる Activity/View 参照保持を解消する。
+- **変更・追加ファイル**:
+  - `gradle/libs.versions.toml` / `app/build.gradle.kts`: `androidx.appcompat:appcompat:1.8.0`、`androidx.preference:preference:1.2.1`、`androidx.recyclerview:recyclerview:1.4.0` を追加して Gradle 同期。
+  - `app/src/main/res/values/themes.xml`: `main_theme`・`game_theme_black`・`game_theme_light` の親テーマを `Theme.AppCompat.*` 系へ変更。
+  - `app/src/main/java/jp/maruka/komachi/PandaActivity.java` / `game/MatchActivity.java`: `android.preference.PreferenceManager` を `androidx.preference.PreferenceManager` に変更。
+  - `app/src/main/java/jp/maruka/komachi/ConfigActivity.java` / `res/layout/config_main.xml` / `res/xml/config.xml`: `AppCompatActivity` ＋ `ConfigFragment extends PreferenceFragmentCompat` 構成へ全面移行（`app:iconSpaceReserved="false"` で余白統一）。
+  - `app/src/main/java/jp/maruka/komachi/entry/EntryRecyclerAdapter.java` / `PlayerRecyclerAdapter.java` / `LocationRecyclerAdapter.java`（新規 3 ファイル）: `RecyclerView.Adapter` と長押しコールバックを実装（なお条件設定・フィルタダイアログ内 `ListView` 用の既存 `EntryListAdapter` / `PlayerListAdapter` / `LocationListAdapter` は互換維持）。
+  - `app/src/main/java/jp/maruka/komachi/entry/EntryListActivity.java` / `PlayerListActivity.java` / `LocationListActivity.java` / `HistoryListActivity.java` ＋ `res/layout/playerlist.xml` / `locationlist.xml` / `historylist.xml`: `ListActivity` から `AppCompatActivity` ＋ `RecyclerView`（`LinearLayoutManager` ＋ `DividerItemDecoration` ＋ `emptyView` 切替）へ移行し、`EntryListActivity` の `static` フィールドをインスタンス変数化・ダイアログ終了時 `dismiss()` を追加。
+- **確認コマンド / テスト結果**:
+  - ソース全文検索（`\bListActivity\b|\bPreferenceActivity\b|android\.preference\.`）: `app/src/main` 配下で残存ゼロ（`ANDROIDX_STATIC_CHECK_CLEAN`）。
+  - `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug --no-daemon`: `BUILD SUCCESSFUL in 2m 39s`（終了コード `0`）、単体テスト 6 クラス・19 件すべてパス（`failures=0`, `errors=0`, `skipped=0`）。
+  - `Pixel_10` エミュレータ（API 37）E2E・視覚検証（`V1`〜`V6` 全項目パス）：`PlayerListActivity` / `LocationListActivity` / `ConfigActivity` / `HistoryListActivity`（フィルタ・詳細表示・戻る）および `ConditionActivity` の `PlayerListAdapter` ポップアップの正常表示・操作を確認し、Logcat 上 `FATAL EXCEPTION`・`AndroidRuntime`・`WindowLeaked` ゼロを確認。
+- **残課題 / メモ**:
+  - ステップ3の全項目が完了。実機確認・Git コミット後、ステップ4（Google Play 公開準備：公開形態と署名キー確認、Adaptive Icon 作成、R8/AAB 検証）へ進む。

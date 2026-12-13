@@ -1,107 +1,71 @@
 package jp.maruka.komachi;
 
-import jp.maruka.komachi.view.util.WindowInsetsHelper;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.preference.EditTextPreference;
-import android.preference.ListPreference;
-import android.preference.Preference;
-import android.preference.Preference.OnPreferenceChangeListener;
-import android.preference.PreferenceActivity;
-import android.preference.PreferenceManager;
-import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.ListPreference;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceManager;
+import jp.maruka.komachi.view.util.WindowInsetsHelper;
 
-public class ConfigActivity extends PreferenceActivity implements OnPreferenceChangeListener {
-
-    SharedPreferences sharedPreferences;
-    private boolean isBlackTheme = true;
-
-    private ListPreference baseColor;
-    private ListPreference themeColor;
-
-    private EditTextPreference defaultSetCount;
-    private ListPreference scoreDisplay;
+public class ConfigActivity extends AppCompatActivity {
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-
-        // 設定読み込み
+    protected void onCreate(Bundle savedInstanceState) {
         PreferenceManager.setDefaultValues(this, R.xml.config, true);
-        sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
 
-        // テーマ
-        isBlackTheme = sharedPreferences.getString(
+        boolean isBlackTheme = sharedPreferences.getString(
                 getString(R.string.config_base_color),
                 getString(R.string.base_color_black)
         ).equals(getString(R.string.base_color_black));
         setTheme(isBlackTheme ? R.style.game_theme_black : R.style.game_theme_light);
 
         super.onCreate(savedInstanceState);
-
-        // レイアウト
         setContentView(R.layout.config_main);
-
-        // 項目読み込み
-        addPreferencesFromResource(R.xml.config);
-
-        // 各プリファレンスの準備
-        preparePreference();
-    }
-
-    @Override
-    public void onContentChanged() {
-        super.onContentChanged();
         WindowInsetsHelper.applyWindowInsets(this, false, !isBlackTheme);
+
+        if (savedInstanceState == null) {
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.config_container, new ConfigFragment())
+                    .commit();
+        }
     }
 
-    private void preparePreference() {
+    public static class ConfigFragment extends PreferenceFragmentCompat
+            implements Preference.OnPreferenceChangeListener {
 
-        // 設定読み込み
-        sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
+        private ListPreference baseColor;
+        private ListPreference themeColor;
 
-        baseColor = (ListPreference) findPreference(getString(R.string.config_base_color));
-        baseColor.setOnPreferenceChangeListener(this);
-        baseColor.setSummary(sharedPreferences.getString(getString(R.string.config_base_color), "-"));
+        @Override
+        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+            setPreferencesFromResource(R.xml.config, rootKey);
 
-        themeColor = (ListPreference) findPreference(getString(R.string.config_theme_color));
-        themeColor.setOnPreferenceChangeListener(this);
-        themeColor.setSummary(sharedPreferences.getString(getString(R.string.config_theme_color), "-"));
-    }
+            SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext());
 
-    // 設定値が変更されたときのリスナ
-    @Override
-    public boolean onPreferenceChange(Preference pref, Object value) {
-        if (pref == baseColor) {
-            baseColor.setSummary((String) value);
-        } else if (pref == themeColor) {
-            themeColor.setSummary((String) value);
-        } else if (pref == defaultSetCount) {
-            Integer newValue = parseInteger(value, 100);
-            if (newValue < 0) {
-                return false;
+            baseColor = findPreference(getString(R.string.config_base_color));
+            if (baseColor != null) {
+                baseColor.setOnPreferenceChangeListener(this);
+                baseColor.setSummary(sharedPreferences.getString(getString(R.string.config_base_color), "-"));
             }
-            // サマリーに新しく設定された値を反映
-            defaultSetCount.setSummary(newValue.toString());
+
+            themeColor = findPreference(getString(R.string.config_theme_color));
+            if (themeColor != null) {
+                themeColor.setOnPreferenceChangeListener(this);
+                themeColor.setSummary(sharedPreferences.getString(getString(R.string.config_theme_color), "-"));
+            }
+        }
+
+        @Override
+        public boolean onPreferenceChange(@NonNull Preference pref, Object value) {
+            if (pref == baseColor || pref == themeColor) {
+                pref.setSummary((String) value);
+            }
             return true;
-        } else if (pref == scoreDisplay) {
-            scoreDisplay.setSummary((String) value);
         }
-        return true;
-    }
-
-    private int parseInteger(Object value, int max) {
-
-        int ret = 0;
-        try {
-            ret = Integer.parseInt((String) value);
-            if (ret <= 0 || ret > max)
-                throw (new NumberFormatException());
-        } catch (NumberFormatException e) {
-            // 入力された値が不正だった場合の処理
-            Toast.makeText(this, R.string.alert_numcheck_error, Toast.LENGTH_LONG).show();
-            return -1;
-        }
-
-        return ret;
     }
 }
