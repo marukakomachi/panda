@@ -18,21 +18,15 @@
 
 ---
 
-## 2. 公開形態の選択（ユーザー判断項目）
+## 2. 公開形態の決定（確定済み：新規公開）
 
-Google Play に公開する際、以下の **どちらか一方** を決定してください。
+旧アプリ（`jp.maruka.komachi`）は Play アプリ署名未登録かつ当時の Keystore 不在のため、**パターン B（新規アプリとして公開）** を採用しました。
 
-### パターン A：当時の既存アプリを「上書き更新」する場合
-- **必須条件**: 当時公開していた **オリジナル署名キー（`.jks` / `.keystore`）** が手元にあること（または Google Play App Signing でアップロード鍵のリセット申請が可能なアカウントであること）。
-- **設定値**:
-  - `app/build.gradle.kts` の `applicationId` は現行の `"jp.maruka.komachi"` をそのまま維持します。
-  - 過去の公開版より大きくなるよう、`versionCode` を上げて（例：Play Console 上で最新が `7` なら `8` 以上）、`versionName` も任意で更新します。
-
-### パターン B：別アプリとして「新規公開」する場合
-- **前提**: 当時の署名キーを紛失している、または別アプリとして新しく登録したい場合。
-- **設定変更**:
-  - `app/build.gradle.kts` の `applicationId` を新しい一意の ID（例：`"jp.maruka.komachi.panda"` や独自ドメイン系 ID）へ変更します（`namespace` はコード整理のため `"jp.maruka.komachi"` のままでも構いません）。
-  - 新しいアップロード用キーストアを作成し、Google Play App Signing を利用して公開します。
+- **確定済みの設定値（`app/build.gradle.kts` に反映済み）**:
+  - `namespace = "jp.maruka.komachi"`（維持：Java コード・R8 ルールへの影響なし）
+  - `applicationId = "jp.maruka.komachi.panda"`
+  - `versionCode = 1` / `versionName = "2.0.0"`
+  - 新しいアップロード用キーストアを作成し、Google Play App Signing を有効化して公開します。
 
 ---
 
@@ -83,14 +77,21 @@ PANDA は完全オフライン動作であり、ネットワーク権限・広�
   - **補足（共有機能について）**: 試合画面の「Share」ボタンは OS 標準の暗黙的インテント（`Intent.ACTION_SEND` / `text/plain`）でユーザーが選んだ他アプリへテキストを渡すだけであり、アプリ開発者サーバーや第三者 SDK への自動送信は行いません。
   - **補足（バックアップ設定）**: `AndroidManifest.xml` は現在 `android:allowBackup="true"` となっています（Android 端末標準の Google ドライブバックアップ／機種変更移行を有効にするため）。
 
-### 4-2. プライバシーポリシー
-オフライン完結アプリであっても Play Console のストア登録でプライバシーポリシー URL の入力を求められる場合があります（GitHub Pages 等での簡易ホスティング推奨）。記載する主な内容：
-- アプリは個人情報や利用状況を外部サーバーへ収集・送信・第三者共有しないこと。
-- プレイヤー名や対局履歴はすべて利用者の端末ローカル領域（SQLite / 設定ストレージ）にのみ保存され、アプリ削除またはアプリ内操作で削除できること。
-- 外部通信権限・広告・アクセス解析ツールを使用していないこと。
+### 4-2. プライバシーポリシー（作成済み）
+日英併記のプライバシーポリシーを作成済みです：
+- HTML 版（GitHub Pages 公開向け）：`docs/privacy-policy.html`
+- Markdown 版：`docs/PRIVACY_POLICY.md`
 
-### 4-3. ストア掲載用グラフィック素材チェックリスト
-- [x] **アプリアイコン（512×512 px / PNG）**: `docs/store/play_store_icon_512.png` に作成済み（不透明 RGB PNG、角丸／ドロップシャドウなし）。
-- [ ] **フィーチャーグラフィック（1024×500 px / PNG または JPEG）**: ストア上部のバナー画像を用意する。
+**GitHub Pages で公開 URL を発行する手順**:
+1. 変更を GitHub（`marukakomachi/panda`）へプッシュする（リポジトリが Public であること）。
+2. GitHub リポジトリ画面の **Settings > Pages** を開く。
+3. **Build and deployment > Source** を `Deploy from a branch`、**Branch** を `master`、フォルダを `/docs` に設定して **Save**。
+4. 数分後に `https://marukakomachi.github.io/panda/privacy-policy.html` で表示確認し、その URL を Play Console のプライバシーポリシー欄へ登録する。
+
+### 4-3. ストア掲載用素材チェックリスト
+- [x] **アプリアイコン（512×512 px / PNG）**: `docs/store/play_store_icon_512.png`（不透明 RGB PNG）
+- [x] **フィーチャーグラフィック（1024×500 px / PNG）**: `docs/store/play_store_feature_graphic_1024x500.png`（不透明 RGB PNG）
+- [x] **アプリ名・説明文・リリースノート案（日英）**: `docs/store/STORE_LISTING.md`
+- [x] **プライバシーポリシー（日英 HTML / MD）**: `docs/privacy-policy.html` / `docs/PRIVACY_POLICY.md`
 - [ ] **スマートフォン用スクリーンショット（2〜8枚 / 最小辺 320px 以上、最大辺 3840px 以下、16:9 または 9:16 推奨）**: 実機またはエミュレータでメインメニュー・種目選択・スコア入力画面（横画面・縦画面）を撮影して用意する。
-- [ ] **アプリ説明文・コンテンツレーティング回答・対象ユーザー層の設定**: Play Console 上で入力する（ビリヤードスコア管理ユーティリティ／全年齢対象相当）。
+- [ ] **Play Console 登録・AAB アップロード**: 新規 Keystore で署名した `app-release.aab` をアップロードし、コンテンツレーティング・ターゲットユーザー・データセーフティを回答して審査提出する。

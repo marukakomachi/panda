@@ -68,14 +68,12 @@
 - [x] スコア計算ロジック（`ApaScoreAnalyzer`, `BowlliardScoreAnalyzer`, `StraightScoreAnalyzer`, `game/data/*`）に対する JUnit 単体テストの追加（6 テストクラス・19 ケース全パス、`TakeBallsInfo` / `BowlliardScoreAnalyzer` の不具合修正含む）
 - [x] Git リポジトリ初期化（`git init`）と段階ごとのコミット運用開始
 
-### ステップ4：Google Play 公開準備（技術準備完了／公開手続はユーザー実施）
-- [ ] **公開形態の決定**（詳細は [PLAY_RELEASE_CHECKLIST.md](PLAY_RELEASE_CHECKLIST.md) を参照）:
-  - 当時のアプリを「上書き更新」する場合：**当時の署名キー（Keystore `.jks`）と `applicationId = "jp.maruka.komachi"`**、`versionCode` 更新（例：`8` 以上）が必須。
-  - 署名キーを紛失している、または別アプリとして出す場合：新しい `applicationId` と新しい署名キー（Play App Signing）で新規公開。
+### ステップ4：Google Play 公開準備（技術準備・ストア素材完了／署名・Play Console 登録待ち）
+- [x] **公開形態の決定**: 新規アプリとして公開（`applicationId = "jp.maruka.komachi.panda"`, `versionCode = 1`, `versionName = "2.0.0"` へ更新済み。詳細は [PLAY_RELEASE_CHECKLIST.md](PLAY_RELEASE_CHECKLIST.md) を参照）
 - [x] アプリアイコンの現代化（Adaptive Icon：`mipmap-anydpi-v26` + 前面/背面レイヤー、Play ストア用 512x512 アイコン `docs/store/play_store_icon_512.png`）
 - [x] 公開時点の Google Play 対象 API レベル要件（`targetSdk = 37`）および 16KB ページサイズ（`.so` 0件＋16KB エミュレータ実動確認）・各種ポリシー（権限 0件）の再確認
 - [x] リリースビルド（`:app:bundleRelease` / AAB 形式）生成と R8 難読化設定（`optimization { enable = true }` 時の動作確認、`Serializable` 全 21 クラスの `serialVersionUID` 固定と履歴復元検証含む）
-- [ ] Play Console 登録作業（ストア掲載情報、プライバシーポリシー、データセーフティ申告など — ガイドは [PLAY_RELEASE_CHECKLIST.md](PLAY_RELEASE_CHECKLIST.md) を参照）
+- [ ] Play Console 登録作業（フィーチャーグラフィック `docs/store/play_store_feature_graphic_1024x500.png`・プライバシーポリシー `docs/privacy-policy.html`・説明文 `docs/store/STORE_LISTING.md` は作成済み。新規 Keystore 作成・スクショ準備・Console 申請は [PLAY_RELEASE_CHECKLIST.md](PLAY_RELEASE_CHECKLIST.md) を参照）
 
 ---
 

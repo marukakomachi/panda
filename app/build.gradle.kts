@@ -19,11 +19,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "jp.maruka.komachi"
+        applicationId = "jp.maruka.komachi.panda"
         minSdk = 24
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.33"
+        versionCode = 1
+        versionName = "2.0.0"
     }
 
     if (hasReleaseKeystore) {
